@@ -359,3 +359,14 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .cmp-row.step > :not(:last-child) { border-top: 1px solid var(--grey-100); align-self: stretch; }
 .cmp-head { min-height: 72px; font-size: 22px; font-weight: 700; }
 .cmp-head > span:nth-child(3) { color: var(--blue); font-weight: 700; }
+
+/* 마무리: 5→1 숫자가 굴러가는 타이포그래피 */
+.fin-pre { font-size: 30px; font-weight: 700; color: var(--grey-500); }
+.fin { font-size: 280px; line-height: 1; letter-spacing: -0.05em; display: flex; align-items: flex-end; margin-top: 8px; }
+/* 글자 꼬리가 옆 칸으로 새지 않게 칸 높이를 1.3em으로 */
+.fin .roll { display: inline-block; height: 1.3em; line-height: 1.3; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); font-variant-numeric: tabular-nums; }
+.fin .roll span { display: block; height: 1.3em; color: var(--grey-500); transition: transform 1.8s cubic-bezier(.22,1,.36,1) .5s, color .6s ease 2s; }
+.fin-unit { font-size: 120px; margin: 0 0 60px 12px; }
+#end.active .fin .roll span { transform: translateY(-5.2em); color: var(--blue); }
+#end.active > .fin-sub, #end.active > .fin-foot { animation: rise .6s var(--ease) 2.3s both; }
+@media (prefers-reduced-motion: reduce) { .fin .roll span { transform: translateY(-5.2em); color: var(--blue); } }
