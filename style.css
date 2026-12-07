@@ -180,7 +180,7 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .roles { display: flex; background: var(--grey-100); border-radius: 14px; padding: 4px; }
 .role { font: inherit; font-size: 20px; font-weight: 700; border: 0; background: none; color: var(--grey-500); padding: 12px 20px; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s; }
 .role.on { background: #fff; color: var(--grey-900); box-shadow: 0 2px 8px rgba(0, 27, 55, .08); }
-.rrn { font: inherit; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--grey-300); border-radius: 14px; padding: 14px 22px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.rrn { white-space: nowrap; flex-shrink: 0; font: inherit; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; background: #fff; border: 1px solid var(--grey-300); border-radius: 14px; padding: 14px 22px; cursor: pointer; display: flex; align-items: center; gap: 12px; }
 .rrn.open .line-ico { stroke: var(--blue); }
 .rrn.open { border-color: var(--blue); color: var(--blue); }
 .rrn.shake { animation: shake .45s; border-color: var(--red); }
