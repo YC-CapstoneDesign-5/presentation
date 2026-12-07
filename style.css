@@ -348,11 +348,14 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .d-badge { position: absolute; left: -36px; top: -190px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 38px; background: radial-gradient(circle at 35% 30%, #6aa8ff, var(--blue) 55%, #1b64da); box-shadow: 0 16px 32px rgba(49, 130, 246, .4); opacity: 0; transform: scale(.3); transition: opacity .4s var(--ease), transform .6s var(--spring); }
 #sp.now-5 .d-badge { opacity: 1; transform: none; transition-delay: 1s; }
 
-/* 비교 표 */
-table.cmp { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 26px; }
-.cmp th { text-align: left; font-size: 22px; color: var(--grey-500); font-weight: 700; padding: 0 24px 16px; }
-.cmp th.blue { color: var(--blue); }
-.cmp td { padding: 22px 24px; border-top: 1px solid var(--grey-100); color: var(--grey-500); }
-.cmp td:first-child { color: var(--grey-900); font-weight: 700; width: 200px; }
-.cmp td:last-child { color: var(--grey-900); font-weight: 700; background: var(--blue-50); }
-.cmp tr:last-child td:last-child { border-radius: 0 0 16px 16px; }
+/* 비교 표: 파란 패널은 처음부터, 행은 step으로 채움 */
+.cmp { position: relative; margin-top: 44px; }
+.cmp-panel { position: absolute; top: 0; bottom: 0; right: 0; width: calc((100% - 200px) / 2); background: var(--blue-50); border-radius: 24px; }
+.cmp-row { position: relative; display: grid; grid-template-columns: 200px 1fr 1fr; align-items: center; font-size: 26px; min-height: 84px; }
+.cmp-row > * { padding: 0 32px; display: flex; align-items: center; gap: 14px; }
+.cmp-row > b { padding-left: 0; }
+.cmp-row > span:nth-child(2) { color: var(--grey-500); }
+.cmp-row > span:nth-child(3) { color: var(--grey-900); font-weight: 700; }
+.cmp-row.step > :not(:last-child) { border-top: 1px solid var(--grey-100); align-self: stretch; }
+.cmp-head { min-height: 72px; font-size: 22px; font-weight: 700; }
+.cmp-head > span:nth-child(3) { color: var(--blue); font-weight: 700; }
