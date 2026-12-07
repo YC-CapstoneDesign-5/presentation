@@ -408,3 +408,8 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 #s-team .team b { font-size: 34px; }
 #s-calc .calc { margin-top: 64px; }
 #s-calc .result { padding: 72px 56px; }
+
+/* 발표자 창: 단계별 대본 강조 */
+#presenter .p-notes p { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; color: var(--grey-500); }
+#presenter .p-notes p.done { opacity: .5; }
+#presenter .p-notes p.now { color: var(--grey-900); background: #fff; font-weight: 600; box-shadow: inset 4px 0 0 var(--blue); }
