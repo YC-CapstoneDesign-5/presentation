@@ -7,15 +7,23 @@ let cur = 0, step = 0, startedAt = Number(sessionStorage.getItem('startedAt')) |
 
 const steps = (i) => slides[i].querySelectorAll('.step');
 
+let shownSlide = -1;
 function render(i, s, from) {
   cur = Math.max(0, Math.min(slides.length - 1, i));
   step = s;
-  slides.forEach((el, k) => el.classList.toggle('active', k === cur));
+  const entered = cur !== shownSlide;
+  // 발표자 창은 화면을 그리지 않으므로 위젯(영상·타이머·애니메이션)을 돌리지 않는다
+  if (entered && shownSlide >= 0 && !isPresenter) slides[shownSlide].dispatchEvent(new CustomEvent('leave'));
+  shownSlide = cur;
+  // 지나간 장은 왼쪽, 남은 장은 오른쪽에 대기 → 다음/이전 방향대로 밀려 들어옴
+  slides.forEach((el, k) => { el.classList.toggle('active', k === cur); el.classList.toggle('past', k < cur); });
   steps(cur).forEach((el, k) => el.classList.toggle('shown', k < step));
   history.replaceState(null, '', (isPresenter ? '?presenter' : location.pathname) + '#' + (cur + 1));
-  document.documentElement.style.setProperty('--progress', (cur / (slides.length - 1)) * 100 + '%');
-  countUp(slides[cur]);
-  slides[cur].dispatchEvent(new CustomEvent('enter', { detail: { step } }));
+  document.documentElement.style.setProperty('--p', cur / (slides.length - 1));
+  if (!isPresenter) {
+    slides[cur].dispatchEvent(new CustomEvent('enter', { detail: { step, entered } }));
+    countUp(slides[cur], entered);
+  }
   if (!startedAt && (cur > 0 || step > 0)) { startedAt = Date.now(); sessionStorage.setItem('startedAt', startedAt); }
   if (from !== 'remote') bc.postMessage({ cur, step, startedAt });
   if (isPresenter) presenter();
@@ -30,10 +38,16 @@ function prev() {
   else if (cur > 0) render(cur - 1, steps(cur - 1).length);
 }
 
-function countUp(root) {
+// 장에 들어올 때, 그 숫자가 담긴 단계가 막 보일 때, 목표값이 바뀌었을 때만 다시 센다
+function countUp(root, entered) {
+  const fresh = steps(cur)[step - 1];
   root.querySelectorAll('[data-count]').forEach((el) => {
+    if (!entered && el.dataset.last === el.dataset.count && !fresh?.contains(el)) return;
+    el.dataset.last = el.dataset.count;
     const end = Number(el.dataset.count), dec = Number(el.dataset.dec || 0), t0 = performance.now(), dur = 1200;
+    const id = (el._id = (el._id || 0) + 1);
     const tick = (t) => {
+      if (el._id !== id) return;
       const p = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - p, 3));
       el.textContent = v.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       if (p < 1) requestAnimationFrame(tick);
@@ -108,3 +122,7 @@ if (isPresenter) setInterval(presenter, 1000);
 
 const n = Number(location.hash.slice(1)) - 1;
 render(Number.isInteger(n) && n >= 0 ? n : 0, 0, 'remote');
+addEventListener('hashchange', () => {
+  const h = Number(location.hash.slice(1)) - 1;
+  if (h !== cur && h >= 0) render(h, 0);
+});
