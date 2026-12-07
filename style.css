@@ -1,0 +1,124 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  --blue: #3182f6;
+  --blue-50: #e8f3ff;
+  --red: #f04452;
+  --green: #03b26c;
+  --grey-900: #191f28;
+  --grey-700: #4e5968;
+  --grey-500: #8b95a1;
+  --grey-300: #d1d6db;
+  --grey-100: #f2f4f6;
+  --grey-50: #f9fafb;
+  --radius: 24px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #fff; }
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+  color: var(--grey-900);
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1600x900 무대를 화면에 맞춰 축소 */
+.deck {
+  position: absolute; left: 50%; top: 50%;
+  width: 1600px; height: 900px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+.slide {
+  position: absolute; inset: 0;
+  padding: 110px 140px;
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity .6s var(--ease), transform .6s var(--ease), visibility .6s;
+}
+.slide.active { opacity: 1; visibility: visible; transform: none; }
+.slide.center { align-items: center; text-align: center; }
+.slide.dark { background: var(--grey-900); color: #fff; }
+.slide.dark .sub { color: var(--grey-500); }
+.slide.tint { background: var(--grey-50); }
+
+/* 단계 공개 */
+.step { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.step.shown { opacity: 1; transform: none; }
+.slide.active > * { animation: rise .7s var(--ease) both; }
+.slide.active > *:nth-child(2) { animation-delay: .08s; }
+.slide.active > *:nth-child(3) { animation-delay: .16s; }
+.slide.active > *:nth-child(4) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+/* 타이포 */
+.eyebrow { font-size: 26px; font-weight: 700; color: var(--blue); margin-bottom: 20px; }
+h1 { font-size: 96px; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; }
+h2 { font-size: 64px; font-weight: 800; line-height: 1.28; letter-spacing: -0.035em; }
+h3 { font-size: 32px; font-weight: 700; line-height: 1.4; }
+.sub { font-size: 30px; font-weight: 500; color: var(--grey-700); line-height: 1.6; margin-top: 28px; }
+.blue { color: var(--blue); }
+.red { color: var(--red); }
+.green { color: var(--green); }
+.muted { color: var(--grey-500); }
+small, .cap { font-size: 20px; color: var(--grey-500); }
+
+.big-num { font-size: 220px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.big-num .unit { font-size: 80px; margin-left: 8px; }
+
+/* 카드·그리드 */
+.grid { display: grid; gap: 24px; margin-top: 56px; }
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g4 { grid-template-columns: repeat(4, 1fr); }
+.card { background: var(--grey-100); border-radius: var(--radius); padding: 40px; }
+.card.white { background: #fff; box-shadow: 0 8px 32px rgba(0, 27, 55, .08); }
+.card .num { font-size: 64px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.card p { font-size: 24px; color: var(--grey-700); line-height: 1.55; margin-top: 12px; }
+.card h3 + p { margin-top: 10px; }
+.icon { font-size: 44px; margin-bottom: 20px; display: block; }
+.pill { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--blue-50); color: var(--blue); font-weight: 700; font-size: 20px; }
+
+/* 흐름(단계 화살표) */
+.flow { display: flex; gap: 16px; align-items: stretch; margin-top: 56px; }
+.flow > div { flex: 1; background: var(--grey-100); border-radius: 20px; padding: 32px 24px; text-align: center; font-size: 26px; font-weight: 700; position: relative; }
+.flow > div small { display: block; margin-top: 8px; font-weight: 500; }
+.flow > div.on { background: var(--blue); color: #fff; }
+.flow > div.on small { color: #cfe3ff; }
+
+/* 버튼·입력 */
+.btn { font: inherit; font-size: 24px; font-weight: 700; border: 0; border-radius: 16px; padding: 20px 32px; background: var(--blue); color: #fff; cursor: pointer; transition: transform .15s; }
+.btn:active { transform: scale(.96); }
+.btn.ghost { background: var(--blue-50); color: var(--blue); }
+input[type=range] { width: 100%; accent-color: var(--blue); height: 32px; }
+
+/* 진행 막대 */
+.progress { position: fixed; left: 0; top: 0; height: 4px; width: var(--progress, 0); background: var(--blue); transition: width .5s var(--ease); z-index: 10; }
+.hint { position: fixed; right: 24px; bottom: 16px; font-size: 13px; color: var(--grey-300); z-index: 10; }
+
+/* 개요 모드(O) */
+body.overview { overflow: auto; }
+body.overview .deck { position: static; transform: none; width: auto; height: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 24px; }
+body.overview .slide { position: relative; opacity: 1; visibility: visible; transform: none; aspect-ratio: 16 / 9; zoom: .22; border: 4px solid var(--grey-100); border-radius: 40px; cursor: pointer; }
+body.overview .slide.active { border-color: var(--blue); }
+body.overview .step { opacity: 1; transform: none; }
+
+body.blackout::after { content: ""; position: fixed; inset: 0; background: #000; z-index: 99; }
+
+/* 발표자 창(P) */
+body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { display: none; }
+#presenter { padding: 40px; display: grid; gap: 20px; font-size: 22px; height: 100%; grid-template-rows: auto auto auto 1fr auto auto; }
+#presenter .p-time b { font-size: 64px; font-variant-numeric: tabular-nums; }
+#presenter .ok { color: var(--green); margin-left: 16px; }
+#presenter .late { color: var(--red); margin-left: 16px; font-weight: 700; }
+#presenter .p-now { font-size: 32px; font-weight: 800; }
+#presenter .p-notes { font-size: 28px; line-height: 1.7; color: var(--grey-700); overflow: auto; background: var(--grey-50); border-radius: 20px; padding: 28px; }
+#presenter .p-next { color: var(--grey-500); }
+#presenter .p-keys { font-size: 16px; color: var(--grey-500); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
