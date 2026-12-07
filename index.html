@@ -52,14 +52,15 @@
 
 <!-- 1. 표지 -->
 <section class="slide" data-min="0.5" data-title="표지" id="cover"
-  data-notes="안녕하세요, 캡스톤디자인 5팀입니다. 저희는 공공일자리 사업 인건비 정산을 돕는 '행정 구조대'를 만들었습니다. 오른쪽 아래 QR로 이 발표자료를 휴대폰에서 같이 보셔도 됩니다.">
+  data-notes="안녕하세요, 캡스톤디자인 5팀입니다. 저희는 공공일자리 사업 인건비 정산을 돕는 '행정 구조대'를 만들었습니다. 오른쪽 아래 QR로 이 발표자료를 휴대폰에서 같이 보셔도 됩니다. (→ 누르면 흩어진 서류가 폴더로 빨려 들어갑니다)">
   <div class="split" style="grid-template-columns:1fr 640px">
     <div><p class="pill">YC 캡스톤디자인 5팀</p>
     <h1 class="cover-title" style="margin-top:32px"><span class="w">행정</span> <span class="w">구조대</span></h1>
     <p class="sub cover-sub">60개 부서의 엑셀,<br>한 화면에서 정산합니다</p></div>
-    <div class="papers" data-papers id="cover-papers"></div>
+    <div id="hero3d" style="position:relative;width:640px;height:640px"></div>
   </div>
   <img class="qr" src="assets/qr-deck.svg" alt="발표자료 QR" style="position:absolute;right:80px;bottom:80px;width:150px;height:150px">
+  <i class="step" hidden></i>
 </section>
 
 <!-- 2. 후킹 -->
@@ -264,10 +265,11 @@
 </section>
 
 <!-- 11. 보안 -->
-<section class="slide" data-min="1" data-title="개인정보 보호"
+<section class="slide" data-min="1" data-title="개인정보 보호" id="s-vault"
   data-notes="주민번호와 계좌를 다루니까 보안은 기본입니다. 주민번호·계좌는 AES-256으로 암호화하고 화면에선 가립니다. 로그인 5회 실패 시 잠금, 30분 무활동 시 로그아웃, 5분 자리 비우면 화면을 가립니다. 역할 5개로 권한을 나눴고, OCR도 서버 안에서만 처리합니다. 보유기간 5년이 지난 자료는 매월 자동 파기됩니다.">
   <p class="eyebrow">신뢰</p>
-  <h2>주민번호와 급여를 다루니까,<br>보안은 <span class="blue">기본값</span>입니다</h2>
+  <div id="vault3d" style="position:absolute;right:110px;top:20px;width:400px;height:400px"></div>
+  <h2 style="position:relative">주민번호와 급여를 다루니까,<br>보안은 <span class="blue">기본값</span>입니다</h2>
   <div class="grid g4" style="margin-top:40px">
     <div class="card step"><div class="num" style="font-size:44px">AES-256</div><p>주민번호·계좌 암호화, 화면 마스킹</p></div>
     <div class="card step"><div class="num"><span data-count="5">5</span><small>회</small></div><p>로그인 실패 시 잠금 · 30분 자동 로그아웃</p></div>
@@ -351,11 +353,12 @@
 </section>
 
 <!-- 16. 마무리 -->
-<section class="slide dark center" data-min="0.5" data-title="마무리" id="end"
+<section class="slide dark" data-min="0.5" data-title="마무리" id="end"
   data-notes="정리하겠습니다. 행정 구조대는 담당자의 한 달 중 5일을 1일로 줄이는 것을 목표로, 근거를 보여주고 확정은 사람이 하는 정산 시스템입니다. QR로 데모를 직접 열어보실 수 있습니다. 감사합니다. 질문 받겠습니다.">
-  <h1 style="font-size:88px">매달 <span class="muted">5일</span>을,<br><span class="blue">1일</span>로.</h1>
-  <p class="sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
-  <div style="display:flex;gap:48px;margin-top:56px;align-items:center">
+  <div id="finale3d" style="position:absolute;inset:0;z-index:0"></div>
+  <h1 style="font-size:88px;position:relative;z-index:1">매달 <span class="muted">5일</span>을,<br><span class="blue">1일</span>로.</h1>
+  <p class="sub" style="position:relative;z-index:1">근거는 보여주고, 확정은 사람이 하는 정산</p>
+  <div style="display:flex;gap:48px;margin-top:56px;align-items:center;position:relative;z-index:1">
     <img class="qr" src="assets/qr-demo.svg" alt="데모 QR">
     <div style="text-align:left"><div style="font-size:28px;font-weight:700">데모 바로 열기</div><div class="cap" style="margin-top:8px">haengjeong-rescue-web.vercel.app</div><div style="font-size:40px;font-weight:700;margin-top:32px">감사합니다 · Q&amp;A</div></div>
   </div>
@@ -367,7 +370,13 @@
 <script src="app.js"></script>
 <script type="module">
   import { mountAssemble, mountRace, mountPipeline } from './wow/wow.js';
+  import { mountHero3D, mountVault3D, mountFinale3D } from './wow/wow3d.js';
   if (!new URLSearchParams(location.search).has('presenter')) {
+    for (const [sid, id, mount] of [['cover', 'hero3d', mountHero3D], ['s-vault', 'vault3d', mountVault3D], ['end', 'finale3d', mountFinale3D]]) {
+      const w = mount(document.getElementById(id)), sl = document.getElementById(sid);
+      sl.addEventListener('enter', (e) => w.play(e.detail.step));
+      if (sl.classList.contains('active')) w.play(0);
+    }
     for (const [id, mount] of [['asm', mountAssemble], ['race', mountRace], ['pipe', mountPipeline]]) {
       const w = mount(document.getElementById(id)), sl = document.getElementById('s-' + id);
       sl.addEventListener('enter', (e) => w.play(e.detail.step));
@@ -401,18 +410,6 @@
   const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   const won = (n) => Math.round(n).toLocaleString('ko-KR');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // 표지 인트로(로드 직후 1회) + 2장으로 넘어갈 때 흩어짐
-  const cover = byId('cover-papers');
-  if (!reduced && !isPresenter) {
-    cover.classList.add('intro');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      cover.classList.replace('intro', 'landing');
-      setTimeout(() => cover.classList.remove('landing'), 2600);
-    }));
-  }
-  byId('cover').addEventListener('leave', () => { cover.classList.remove('intro', 'landing'); cover.classList.add('exit'); });
-  byId('cover').addEventListener('enter', () => cover.classList.remove('exit'));
 
   // 표지 3D 종이: 커서 위치에 따라 기울기
   addEventListener('pointermove', (e) => {
