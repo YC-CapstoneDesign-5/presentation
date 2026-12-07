@@ -18,7 +18,7 @@ function render(i, s, from) {
   // 지나간 장은 왼쪽, 남은 장은 오른쪽에 대기 → 다음/이전 방향대로 밀려 들어옴
   slides.forEach((el, k) => { el.classList.toggle('active', k === cur); el.classList.toggle('past', k < cur); });
   steps(cur).forEach((el, k) => el.classList.toggle('shown', k < step));
-  history.replaceState(null, '', (isPresenter ? '?presenter' : location.pathname) + '#' + (cur + 1));
+  history.replaceState(null, '', location.pathname + location.search + '#' + (cur + 1)); // ?presenter·?nodemo 유지
   document.documentElement.style.setProperty('--p', cur / (slides.length - 1));
   if (!isPresenter) {
     slides[cur].dispatchEvent(new CustomEvent('enter', { detail: { step, entered } }));
@@ -84,6 +84,7 @@ addEventListener('keydown', (e) => {
   else if (e.code === 'KeyO') toggleOverview();
   else if (e.code === 'KeyB') document.body.classList.toggle('blackout');
   else if (e.code === 'KeyP') openPresenter();
+  else if (e.code === 'KeyD') slides[cur].dispatchEvent(new CustomEvent('demo')); // 직접 조작 장: 시연 커서 바로 실행
   else if (e.code === 'KeyR') { startedAt = 0; sessionStorage.removeItem('startedAt'); bc.postMessage({ cur, step, startedAt: 0 }); }
 });
 
@@ -139,7 +140,7 @@ function presenter() {
     <div class="p-step">단계 ${step}/${steps(cur).length}${slides[cur].dataset.act ? `<div class="p-act">손으로 할 일 · ${slides[cur].dataset.act}</div>` : ''}</div>
     <div class="p-notes">${notesHtml(slides[cur].dataset.notes || '')}</div>
     <div class="p-next">다음 → ${title(slides[cur + 1])}</div>
-    <div class="p-keys">→/Space 다음 · ← 이전 · R 타이머 초기화 · B 화면 끄기</div>`;
+    <div class="p-keys">→/Space 다음 · ← 이전 · D 시연 커서 · R 타이머 초기화 · B 화면 끄기</div>`;
   // 1초마다 다시 그리므로 지금 줄이 보이게 스크롤 유지
   box.querySelector('.p-notes .now')?.scrollIntoView({ block: 'center' });
 }
