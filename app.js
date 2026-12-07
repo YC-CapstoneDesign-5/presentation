@@ -113,6 +113,12 @@ addEventListener('resize', fit);
 fit();
 
 // 발표자 창: 현재/다음 슬라이드 제목, 노트, 경과 시간과 페이스(목표 대비 빠름/느림)
+// 대본을 ' / '로 나눠 지금 단계 줄을 강조(대본은 직접 쓴 정적 텍스트)
+function notesHtml(t) {
+  const seg = t.split(' / ');
+  if (seg.length < 2) return t;
+  return seg.map((x, i) => `<p class="${i === step ? 'now' : i < step ? 'done' : ''}">${x}</p>`).join('');
+}
 function presenter() {
   let box = document.getElementById('presenter');
   if (!box) {
@@ -131,9 +137,11 @@ function presenter() {
       <span class="${diff > 0.5 ? 'late' : 'ok'}">${startedAt ? (diff > 0.5 ? `${mmss(diff)} 늦음` : '순조로움') : '→ 누르면 시작'}</span></div>
     <div class="p-now">${cur + 1}/${slides.length} · ${title(slides[cur])} <small>(${slides[cur].dataset.min || 0}분)</small></div>
     <div class="p-step">단계 ${step}/${steps(cur).length}</div>
-    <div class="p-notes">${slides[cur].dataset.notes || ''}</div>
+    <div class="p-notes">${notesHtml(slides[cur].dataset.notes || '')}</div>
     <div class="p-next">다음 → ${title(slides[cur + 1])}</div>
     <div class="p-keys">→/Space 다음 · ← 이전 · R 타이머 초기화 · B 화면 끄기</div>`;
+  // 1초마다 다시 그리므로 지금 줄이 보이게 스크롤 유지
+  box.querySelector('.p-notes .now')?.scrollIntoView({ block: 'center' });
 }
 if (isPresenter) setInterval(presenter, 1000);
 
