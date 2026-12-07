@@ -1,4 +1,5 @@
-@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* 오프라인 발표 대비: 폰트를 저장소에 포함 (SIL OFL, assets/fonts/LICENSE.txt) */
+@font-face { font-family: "Pretendard Variable"; src: url("assets/fonts/PretendardVariable.woff2") format("woff2-variations"); font-weight: 45 920; font-display: swap; }
 
 :root {
   --blue: #3182f6;
@@ -168,8 +169,15 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .pay .bar { position: relative; height: 28px; border-radius: 8px; background: var(--grey-100); margin: 22px 0 18px; overflow: hidden; }
 .pay .bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform-origin: left; transform: scaleX(0); transition: transform .6s var(--ease); }
 .pay .b1 { background: var(--blue); } .pay .b2 { background: #90c2ff; } .pay .b3 { background: repeating-linear-gradient(45deg, var(--red) 0 6px, #ff8a95 6px 12px); }
-.pay .rows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 17px; color: var(--grey-500); }
-.pay .rows b { display: block; font-size: 22px; color: var(--grey-900); font-variant-numeric: tabular-nums; margin-top: 4px; }
+.pay .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; font-size: 19px; color: var(--grey-500); }
+.pay .rows > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--grey-100); }
+.pay .rows > div::before { content: ''; width: 10px; height: 10px; border-radius: 3px; align-self: center; flex: none; order: -1; }
+.pay .rows > div:nth-child(1)::before { background: var(--blue); }
+.pay .rows > div:nth-child(2)::before { background: #90c2ff; }
+.pay .rows > div:nth-child(3)::before { background: var(--red); }
+.pay .rows > div:nth-child(4)::before { background: transparent; border: 2px solid var(--blue); width: 6px; height: 6px; }
+.pay .rows b { margin-left: auto; font-size: 24px; color: var(--grey-900); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.pay .rows b::after { content: '원'; font-size: 16px; font-weight: 600; color: var(--grey-500); margin-left: 3px; }
 .pay .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
 .ok-badge { background: #e5f8ef; color: var(--green); font-weight: 700; font-size: 18px; padding: 8px 16px; border-radius: 999px; opacity: 0; transform: scale(.5); }
 .ok-badge.pop { animation: pop .5s var(--spring) forwards; }
@@ -441,3 +449,15 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 
 /* 발표자 창: 손으로 해야 할 일 */
 #presenter .p-act { margin-top: 10px; font-size: 22px; background: #fff4d6; color: #8a5a00; font-weight: 700; border-radius: 14px; padding: 12px 18px; }
+
+/* 오류 찾기: 기준 명단 */
+.roster { margin-top: 14px; font-size: 20px; color: var(--grey-500); display: flex; gap: 10px; align-items: center; }
+.roster b { font-weight: 600; color: var(--grey-700); background: var(--grey-50); border-radius: 999px; padding: 4px 14px; }
+/* 팀: 8번째 칸 요약 */
+#s-team .team-sum { background: var(--blue); color: #fff; }
+#s-team .team-sum b { font-size: 30px; }
+#s-team .team-sum p { color: #cfe3ff; }
+/* 3D가 안 뜨는 환경의 대체 그림 */
+#hero3d:empty { background: url("assets/icons/file_folder.png") center / 52% no-repeat; }
+#pipe:empty { display: grid; place-items: center; }
+#pipe:empty::after { content: "참여자 2,000명 → 제출 · 검증 · 인건비 · 4대보험 · 지급\A 애매한 건은 '확인 필요'로 사람에게"; white-space: pre; text-align: center; font-size: 40px; font-weight: 700; line-height: 1.7; color: var(--grey-900); }
