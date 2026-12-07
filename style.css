@@ -101,7 +101,12 @@ input[type=range] { width: 100%; accent-color: var(--blue); height: 32px; }
 
 /* 진행 막대 */
 .progress { position: fixed; left: 0; top: 0; height: 4px; width: 100%; background: var(--blue); transform: scaleX(var(--p, 0)); transform-origin: left; transition: transform .6s var(--ease); z-index: 10; }
-.hint { position: fixed; right: 24px; bottom: 16px; font-size: 13px; color: var(--grey-300); z-index: 10; }
+.hint { position: fixed; right: 20px; bottom: 12px; font-size: 13px; color: var(--grey-300); z-index: 10; display: flex; align-items: center; gap: 6px; }
+.hint button { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; color: var(--grey-500); padding: 6px 9px; border-radius: 8px; cursor: pointer; transition: color .2s, background .2s; }
+.hint button:hover { color: var(--grey-900); background: var(--grey-100); }
+.hint kbd { font: inherit; font-size: 11px; padding: 0 5px; border: 1px solid var(--grey-300); border-radius: 4px; }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: #191f28; color: #fff; font-size: 16px; padding: 14px 22px; border-radius: 14px; z-index: 100; box-shadow: 0 16px 40px rgba(0, 0, 0, .25); animation: rise .5s var(--ease) both; }
+.toast a { color: #90c2ff; font-weight: 700; margin-left: 6px; }
 
 /* 개요 모드(O) */
 body.overview { overflow: auto; }
@@ -282,3 +287,63 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .papers.ordered .badge { opacity: 1; transform: translateY(-150px) scale(1); }
 
 .card > .line-ico { display: block; margin-bottom: 18px; }
+
+/* 해결 장: 단계별 종이 더미 */
+.s-list { list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 10px; counter-reset: s; }
+.s-list li { counter-increment: s; display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-radius: 16px; font-size: 26px; font-weight: 700; color: var(--grey-300); transition: background .6s var(--ease), color .6s var(--ease); }
+.s-list li small { font-size: 18px; font-weight: 500; color: inherit; }
+.s-list li::before { content: counter(s); width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 17px; background: var(--grey-100); color: var(--grey-300); transition: background .6s var(--ease), color .6s var(--ease); }
+.s-list li.now { background: var(--blue); color: #fff; }
+.s-list li.now::before { background: #fff; color: var(--blue); }
+.s-list li.done { color: var(--grey-500); }
+.s-list li.done::before { content: "✓"; background: var(--blue-50); color: var(--blue); }
+.s-cap { text-align: center; font-size: 26px; font-weight: 700; color: var(--grey-900); margin-top: 4px; height: 36px; transition: opacity .25s var(--ease); }
+.s-cap.fade { opacity: 0; }
+
+#sp .world { transition: transform .8s var(--ease); }
+#sp:not(.ordered) .world { transform: scale(.8) rotateX(calc(18deg - var(--my, 0) * 18deg)) rotateY(calc(-14deg + var(--mx, 0) * 28deg)); }
+#sp.now-4 .world { transform: rotateX(52deg); }
+#sp .sheet3d { transition: transform .8s var(--ease), box-shadow .8s var(--ease), opacity .5s var(--ease); transition-delay: calc(var(--i) * 20ms); }
+#sp .sheet3d.bad::after { background: #ff8a95; transition: background .4s var(--ease); }
+#sp.ordered .sheet3d { box-shadow: 0 2px 4px rgba(0, 27, 55, .08), inset 0 22px 0 #3182f6; }
+#sp.ordered .sheet3d.bad::after { background: #ff8a95; }
+#sp.st-2 .sheet3d.bad::after { background: #90c2ff; }
+#sp .badge { display: none; }
+/* 2 검증: 스캔 라인 + 걸린 종이가 빠졌다가 확인 후 복귀 */
+#sp .scan { position: absolute; left: 6%; right: 6%; top: 18%; height: 4px; border-radius: 4px; background: var(--blue); box-shadow: 0 0 24px 6px rgba(49, 130, 246, .45); opacity: 0; z-index: 2; pointer-events: none; }
+#sp.now-2 .scan { animation: scan 1.2s var(--ease) .1s both; }
+@keyframes scan { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(400px); } }
+#sp.now-2 .sheet3d.bad { animation: kick 2s var(--ease) both; animation-delay: calc(1s + var(--k) * 70ms); }
+@keyframes kick { 0%, 100% { transform: translate3d(0, 0, calc(var(--i) * 5px)); } 25%, 72% { transform: translate3d(250px, calc(var(--k) * -34px + 60px), calc(var(--i) * 5px + 60px)); } }
+#sp.now-2 .sheet3d.bad::after { animation: fixmark 2s both; animation-delay: calc(1s + var(--k) * 70ms); }
+@keyframes fixmark { 0%, 55% { background: #f04452; } 70%, 100% { background: #3182f6; } }
+#sp .sheet3d.bad::before { content: "확인 필요"; position: absolute; right: 10px; top: 30px; font-size: 15px; font-weight: 700; color: #fff; background: var(--red); padding: 3px 9px; border-radius: 999px; opacity: 0; }
+#sp.now-2 .sheet3d.bad::before { animation: label 2s both; animation-delay: calc(1s + var(--k) * 70ms); }
+@keyframes label { 0%, 20% { opacity: 0; } 30%, 55% { opacity: 1; background: var(--red); } 62% { opacity: 1; background: var(--blue); } 72%, 100% { opacity: 0; } }
+/* 3 인건비: 맨 위 종이가 급여 카드로 */
+#sp.now-3 .sheet3d { opacity: .35; }
+#sp.now-3 .sheet3d:nth-child(24) { transform: translate3d(0, 0, 200px); opacity: 0; }
+.pcard { position: absolute; left: 50%; top: 50%; width: 400px; margin: -170px 0 0 -200px; background: #fff; border-radius: 24px; padding: 26px 30px; box-shadow: 0 30px 70px rgba(0, 27, 55, .2); opacity: 0; transform: translateY(40px) scale(.45); transition: opacity .5s var(--ease), transform .8s var(--spring); z-index: 3; pointer-events: none; }
+#sp.now-3 .pcard { opacity: 1; transform: none; transition-delay: .15s; }
+.pc-h { font-size: 18px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+.pc-h span { font-size: 14px; color: var(--grey-500); font-weight: 500; }
+.pc-r { display: flex; justify-content: space-between; font-size: 20px; padding: 9px 0; border-top: 1px solid var(--grey-100); color: var(--grey-700); opacity: 0; transform: translateX(-16px); transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.pc-r b { color: var(--grey-900); font-variant-numeric: tabular-nums; }
+.pc-r.red b { color: var(--red); }
+.pc-r.net { font-weight: 700; color: var(--grey-900); }
+.pc-r.net b { color: var(--blue); font-size: 26px; }
+#sp.now-3 .pc-r { opacity: 1; transform: none; transition-delay: calc(.6s + var(--r) * 70ms); }
+/* 4 4대보험: 네 더미로 나뉘어 각 칸으로 */
+#sp.now-4 .sheet3d { transform: translate3d(var(--gx), var(--gy), calc(var(--j) * 6px)); }
+#sp .slot, #sp .glabel { position: absolute; left: 50%; top: 50%; opacity: 0; transition: opacity .5s var(--ease); pointer-events: none; }
+#sp .slot { width: 236px; height: 176px; margin: -88px 0 0 -118px; border: 3px dashed #90c2ff; border-radius: 20px; transform: translate3d(var(--gx), var(--gy), -2px); }
+#sp .glabel { width: 160px; margin-left: -80px; text-align: center; font-size: 22px; font-weight: 700; color: var(--blue); transform: translate3d(var(--gx), calc(var(--gy) + var(--ly)), 40px) rotateX(-52deg); }
+#sp.now-4 .slot, #sp.now-4 .glabel { opacity: 1; transition-delay: .5s; }
+/* 5 지급: 다시 합쳐지고 제출 양식 5종이 부채꼴로 */
+#sp.now-5 .sheet3d { opacity: .3; }
+.docs { position: absolute; left: 50%; top: 50%; z-index: 3; pointer-events: none; }
+.docs i { position: absolute; left: -65px; top: -110px; width: 130px; height: 176px; border-radius: 12px; background: #fff; border: 1px solid var(--grey-100); box-shadow: 0 16px 40px rgba(0, 27, 55, .14); font-style: normal; font-size: 16px; font-weight: 700; color: var(--blue); padding: 16px 14px; transform-origin: 50% 140%; opacity: 0; transform: translateY(30px); transition: opacity .5s var(--ease), transform .8s var(--spring);
+  background-image: repeating-linear-gradient(var(--grey-100) 0 2px, transparent 2px 16px); background-size: 100px 80px; background-position: 15px 60px; background-repeat: no-repeat; }
+#sp.now-5 .docs i { opacity: 1; transform: rotate(calc((var(--d) - 2) * 16deg)); transition-delay: calc(.4s + var(--d) * 70ms); }
+.d-badge { position: absolute; left: -36px; top: -190px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 38px; background: radial-gradient(circle at 35% 30%, #6aa8ff, var(--blue) 55%, #1b64da); box-shadow: 0 16px 32px rgba(49, 130, 246, .4); opacity: 0; transform: scale(.3); transition: opacity .4s var(--ease), transform .6s var(--spring); }
+#sp.now-5 .d-badge { opacity: 1; transform: none; transition-delay: 1s; }
