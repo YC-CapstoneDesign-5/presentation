@@ -351,12 +351,12 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 /* 비교 표: 파란 패널은 처음부터, 행은 step으로 채움 */
 .cmp { position: relative; margin-top: 44px; }
 .cmp-panel { position: absolute; top: 0; bottom: 0; right: 0; width: calc((100% - 200px) / 2); background: var(--blue-50); border-radius: 24px; }
-.cmp-row { position: relative; display: grid; grid-template-columns: 200px 1fr 1fr; align-items: center; font-size: 26px; min-height: 84px; }
+.cmp-row { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); align-items: center; font-size: 26px; min-height: 84px; }
 .cmp-row > * { padding: 0 32px; display: flex; align-items: center; gap: 14px; }
 .cmp-row > b { padding-left: 0; }
 .cmp-row > span:nth-child(2) { color: var(--grey-500); }
 .cmp-row > span:nth-child(3) { color: var(--grey-900); font-weight: 700; }
-.cmp-row.step > :not(:last-child) { border-top: 1px solid var(--grey-100); align-self: stretch; }
+.cmp-row.step::before { content: ""; position: absolute; left: 0; top: 0; right: calc((100% - 200px) / 2); height: 1px; background: var(--grey-100); }
 .cmp-head { min-height: 72px; font-size: 22px; font-weight: 700; }
 .cmp-head > span:nth-child(3) { color: var(--blue); font-weight: 700; }
 
@@ -368,5 +368,43 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .fin .roll span { display: block; height: 1.3em; color: var(--grey-500); transition: transform 1.8s cubic-bezier(.22,1,.36,1) .5s, color .6s ease 2s; }
 .fin-unit { font-size: 120px; margin: 0 0 60px 12px; }
 #end.active .fin .roll span { transform: translateY(-5.2em); color: var(--blue); }
-#end.active > .fin-sub, #end.active > .fin-foot { animation: rise .6s var(--ease) 2.3s both; }
+#end.active .fin-sub, #end.active .fin-foot { animation: rise .6s var(--ease) 2.3s both; }
 @media (prefers-reduced-motion: reduce) { .fin .roll span { transform: translateY(-5.2em); color: var(--blue); } }
+
+/* 마무리 2열: 왼쪽 숫자, 오른쪽 달력(2장 북엔드) */
+.fin-wrap { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; }
+.fin-cal-card { background: #262b33; border-radius: 32px; padding: 44px; }
+.fin-cal-h { font-size: 22px; font-weight: 700; color: var(--grey-500); margin-bottom: 24px; }
+.fin-cal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.fin-cal i { aspect-ratio: 1; border-radius: 14px; background: #353b45; transition: background .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.fin-cal i.r { background: rgba(240, 68, 82, .85); }
+#end.active .fin-cal i.r { background: #353b45; transition-delay: calc(.6s + (4 - var(--i)) * .22s); }
+#end.active .fin-cal i:first-child { background: var(--blue); transform: scale(1.08); box-shadow: 0 8px 24px rgba(49, 130, 246, .45); transition-delay: 1.9s; }
+.fin-cal-legend { display: flex; gap: 24px; margin-top: 22px; font-size: 18px; color: var(--grey-500); }
+.fin-cal-legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 8px; vertical-align: -1px; }
+.dot.r { background: rgba(240, 68, 82, .85); } .dot.b { background: var(--blue); }
+.fin-cal-sum { font-size: 30px; font-weight: 700; margin-top: 28px; }
+.fin-cal-sum b { color: var(--blue); }
+.fin-cal-card .cap { margin-top: 8px; font-size: 16px; }
+#end.active .fin-cal-sum, #end.active .fin-cal-card .cap { animation: rise .6s var(--ease) 2.4s both; }
+.fin { font-size: 240px; }
+
+/* 비교 장 모션: 패널 펼침 → 행마다 취소선·체크 그리기 */
+#s-cmp .cmp-panel { transform-origin: top; transform: scaleY(.4); opacity: 0; transition: transform .8s var(--ease), opacity .5s var(--ease); }
+#s-cmp.active .cmp-panel { transform: none; opacity: 1; }
+.cmp-row em { font-style: normal; position: relative; }
+.cmp-row.step em::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; background: var(--grey-300); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease) .35s; }
+.cmp-row.step.shown em::after { transform: scaleX(1); }
+.cmp-row.step > span:nth-child(3) { opacity: 0; transform: translateX(-18px); transition: opacity .5s var(--ease) .15s, transform .6s var(--ease) .15s; }
+.cmp-row.step.shown > span:nth-child(3) { opacity: 1; transform: none; }
+.cmp-row svg path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .5s var(--ease) .45s; }
+.cmp-row.step.shown svg path { stroke-dashoffset: 0; }
+
+/* 아래가 비던 장: 카드를 키워 세로 균형 */
+#s-tech .card, #s-next .card { min-height: 300px; padding: 48px; }
+#s-tech .stack span { font-size: 24px; padding: 14px 22px; }
+#s-next .card p { font-size: 26px; }
+#s-team .card { min-height: 200px; padding: 40px; }
+#s-team .team b { font-size: 34px; }
+#s-calc .calc { margin-top: 64px; }
+#s-calc .result { padding: 72px 56px; }
