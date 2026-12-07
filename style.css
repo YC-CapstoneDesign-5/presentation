@@ -413,3 +413,31 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 #presenter .p-notes p { margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; color: var(--grey-500); }
 #presenter .p-notes p.done { opacity: .5; }
 #presenter .p-notes p.now { color: var(--grey-900); background: #fff; font-weight: 600; box-shadow: inset 4px 0 0 var(--blue); }
+
+/* 실제 페이지 이동처럼: 주소창 아래 로딩바 */
+.b-load { height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; }
+.b-load.go { animation: bload .9s var(--ease) forwards; }
+@keyframes bload { 0% { opacity: 1; transform: scaleX(0); } 70% { opacity: 1; transform: scaleX(.85); } 100% { opacity: 0; transform: scaleX(1); } }
+
+/* 모바일 손가락 */
+.m-finger { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(25, 31, 40, .18); border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); opacity: 0; transition: transform .5s var(--ease), opacity .3s; z-index: 3; pointer-events: none; }
+.m-finger.on { opacity: 1; }
+
+/* 직접 만지는 곳 안내 + 유령 커서 */
+.try-chip { position: absolute; z-index: 20; transform: translate(-50%, calc(-100% - 14px)); background: var(--grey-900); color: #fff; font-size: 18px; font-weight: 600; padding: 8px 16px; border-radius: 999px; white-space: nowrap; pointer-events: none; animation: tryIn .45s var(--spring, cubic-bezier(.34, 1.56, .64, 1)) both, tryBob 1.8s ease-in-out .45s infinite; }
+.try-chip::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-top-color: var(--grey-900); border-bottom: 0; }
+@keyframes tryIn { from { opacity: 0; scale: .8; } }
+@keyframes tryBob { 50% { translate: 0 -5px; } }
+.try-ring { position: relative; }
+/* 요소 자체 animation을 건드리지 않도록 가상 요소에 링 */
+.try-ring::after { content: ''; position: absolute; inset: -2px; border-radius: 16px; pointer-events: none; animation: tryRing 1.8s ease-out infinite; }
+.try-chip.below { transform: translate(-50%, 14px); }
+.try-chip.below::after { top: -6px; bottom: auto; border-top: 0; border-bottom: 6px solid var(--grey-900); }
+@keyframes tryRing { 0% { box-shadow: 0 0 0 0 rgba(49, 130, 246, .45); } 100% { box-shadow: 0 0 0 16px rgba(49, 130, 246, 0); } }
+.g-cursor { position: absolute; left: 0; top: 0; margin: -4px 0 0 -6px; z-index: 30; pointer-events: none; opacity: 0; transition: transform .7s var(--ease), opacity .3s; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25)); }
+.g-cursor.on { opacity: 1; }
+.g-cursor.drag { transition: opacity .3s; }
+.g-cursor svg { display: block; transform-origin: 6px 4px; }
+
+/* 발표자 창: 손으로 해야 할 일 */
+#presenter .p-act { margin-top: 10px; font-size: 22px; background: #fff4d6; color: #8a5a00; font-weight: 700; border-radius: 14px; padding: 12px 18px; }
