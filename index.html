@@ -42,6 +42,7 @@
   .team .card { padding: 32px; }
   .team b { font-size: 30px; display: block; }
   .team p { font-size: 20px; }
+  .qr-pair { margin: 0; text-align: center; } .qr-pair .qr { width: 160px; height: 160px; padding: 10px; } .qr-pair figcaption { font-size: 18px; font-weight: 600; margin-top: 10px; opacity: .8; }
   .qr { width: 200px; height: 200px; background: #fff; padding: 14px; border-radius: 20px; }
 </style>
 <link rel="stylesheet" href="wow/wow.css">
@@ -91,7 +92,7 @@
 </section>
 
 <!-- 4. 체험: 오류 찾기 -->
-<section class="slide" data-min="1" data-title="오류 찾기 체험" id="game"
+<section class="slide" data-min="1" data-title="오류 찾기 체험" id="game" data-act="[10초 시작] 누르고, 끝나면 [검사] 누르기"
   data-notes="직접 해보시죠. 이 표에 오류가 5개 숨어 있습니다. 10초 드립니다. (시작 버튼) ... 몇 개 찾으셨나요? 담당자는 이걸 60개 부서, 수백 줄에서 매달 합니다. 이제 행정 구조대로 검사해 보겠습니다. (검사 버튼) 주민번호 오타, 하루 13시간 근무, 중복 제출, 명단에 없는 사람, 엑셀 금액 계산 오류까지 바로 찾습니다.">
   <p class="eyebrow">직접 찾아보세요</p>
   <h2 style="font-size:52px">이 표에 오류가 <span class="red">5개</span> 있습니다. 10초 드릴게요.</h2>
@@ -170,6 +171,7 @@
   data-notes="[로그인] 실제 배포된 화면으로 하루 업무를 따라가 보겠습니다. 담당자 계정으로 로그인합니다. / [→ 대시보드] 로그인하면 월 마감 5단계가 먼저 보입니다. 지금은 3번 인건비 계산이 빨간색, 원천 자료가 바뀌어 재계산이 필요하다는 이유까지 나옵니다. / [→ 브리핑] 아래 오늘의 브리핑은 할 일을 문장으로 정리하고, 문장마다 근거를 펼쳐 볼 수 있습니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 '검산 일치' 배지가 보입니다. / [→ 부서 포털] 부서는 포털에서 제출하고, 계좌가 바뀐 참여자는 확인 전까지 지급 확정이 막힙니다. / [→ 자리 비움] 5분 자리를 비우면 개인정보 화면을 자동으로 가립니다.">
   <div class="browser">
     <div class="b-bar"><i></i><i></i><i></i><div class="b-url"><svg class="line-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--grey-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>&nbsp;haengjeong-rescue-web.vercel.app<span id="t-path">/login</span></div></div>
+    <div class="b-load" id="t-load"></div>
     <div class="b-screen" id="tour">
       <div class="b-view" id="t-view">
         <img class="scene" src="assets/live/login.jpg" alt="로그인 화면" style="object-position:70% 0">
@@ -208,7 +210,7 @@
 </section>
 
 <!-- 8. 차별점2: 계산 근거 -->
-<section class="slide tint" data-min="1" data-title="계산 근거"
+<section class="slide tint" data-min="1" data-title="계산 근거" data-act="근무시간 슬라이더 움직이기"
   data-notes="두 번째, 금액을 믿을 수 있게 만들었습니다. 금액이 기본급, 주휴, 공제, 실지급 순서로 어떻게 쌓였는지 그대로 보여줍니다. (슬라이더를 움직이며) 근무시간을 바꾸면 막대가 다시 쌓이고, 화면에서 다시 계산한 값이 서버 금액과 같으면 &#x27;검산 일치&#x27;가 뜹니다. 이 위젯은 단순화한 예시입니다. 실제 시스템은 적용한 규칙 버전까지 남기고, 소수 오차 없는 Decimal로만 계산합니다. 목표는 수기 정산과 1원 단위 일치입니다.">
   <div class="split">
     <div>
@@ -265,6 +267,7 @@
           <img src="assets/live/m-login.jpg" alt="전자출결 로그인"><img src="assets/live/m-today.jpg" alt="일별 출결">
           <img src="assets/live/m-month.jpg" alt="월 출석부"><img src="assets/live/m-sign.jpg" alt="확인서 서명">
         </div>
+        <span class="m-finger" id="m-finger"></span>
         <div class="p-island"></div>
       </div>
       <div class="t-bubble m-bubble" id="m-bubble"></div>
@@ -274,7 +277,7 @@
 </section>
 
 <!-- 11. 보안 -->
-<section class="slide" data-min="1" data-title="개인정보 보호" id="s-vault"
+<section class="slide" data-min="1" data-title="개인정보 보호" id="s-vault" data-act="마지막 단계: 부서 담당자로 주민번호 클릭 → 인건비 담당자로 바꿔 다시 클릭"
   data-notes="주민번호와 계좌를 다루니까 보안은 기본입니다. / [→ AES-256] 주민번호와 계좌는 AES-256으로 암호화해 저장하고, 화면에서는 가립니다. / [→ 5회] 로그인 5회 실패하면 잠기고, 30분 동안 아무것도 안 하면 로그아웃됩니다. / [→ 역할 5개] 역할 5개로 권한을 나누고, 서버에서 다시 확인합니다. / [→ 외부 전송 0] OCR까지 서버 안에서 처리하고 밖으로 보내지 않습니다. / [→ 데모] (부서 담당자를 고르고 주민번호 클릭) 권한이 없으면 이렇게 막힙니다. (인건비 담당자로 바꿔 클릭) 권한이 있어도 잠깐만 보이고, 본 기록이 남습니다.">
   <p class="eyebrow">신뢰</p>
   <div id="vault3d" style="position:absolute;right:110px;top:20px;width:400px;height:400px"></div>
@@ -308,7 +311,7 @@
 </section>
 
 <!-- 13. 효과 계산기 -->
-<section class="slide" data-min="0.5" data-title="효과 계산기" id="s-calc"
+<section class="slide" data-min="0.5" data-title="효과 계산기" id="s-calc" data-act="담당자 수 슬라이더를 3명으로"
   data-notes="그래서 얼마나 아낄 수 있을까요. 지금 5일 걸리는 일을 목표인 1일로 줄이면, 담당자 1명당 1년에 48일, 근무일로 두 달 이상입니다. (슬라이더를 움직이며) 담당자가 3명인 기관이면 144일입니다. 아직 현장 실측 전이라 '목표 기준'이라는 점은 분명히 말씀드립니다.">
   <p class="eyebrow">기대 효과 · 목표 기준</p>
   <h2 style="font-size:56px">우리 기관이라면 얼마나 아낄까?</h2>
@@ -376,9 +379,10 @@
   <p class="fin-pre">매달 정산에 쓰는 시간</p>
     <h1 class="fin"><span class="roll" aria-label="5일에서 1일로"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span><span class="fin-unit">일</span></h1>
     <p class="sub fin-sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
-    <div class="fin-foot" style="display:flex;gap:48px;margin-top:48px;align-items:center">
-      <img class="qr" src="assets/qr-demo.svg" alt="데모 QR">
-      <div style="text-align:left"><div style="font-size:28px;font-weight:700">데모 바로 열기</div><div class="cap" style="margin-top:8px">haengjeong-rescue-web.vercel.app</div><div style="font-size:40px;font-weight:700;margin-top:32px">감사합니다 · Q&amp;A</div></div>
+    <div class="fin-foot" style="display:flex;gap:32px;margin-top:48px;align-items:center">
+      <figure class="qr-pair"><img class="qr" src="assets/qr-demo.svg" alt="데모 QR"><figcaption>데모 열기</figcaption></figure>
+      <figure class="qr-pair"><img class="qr" src="assets/qr-deck.svg" alt="발표자료 QR"><figcaption>발표자료 다시 보기</figcaption></figure>
+      <div style="text-align:left;font-size:40px;font-weight:700">감사합니다<br>Q&amp;A</div>
     </div>
     </div>
     <div class="fin-cal-card">
@@ -594,25 +598,44 @@
     { img: 0, path: '/login' },
     { img: 1, path: '/', at: [0.587, 0.412], zoom: 1.9, say: '막힌 단계와 <b>이유</b>까지 — 실제 API 수치로 판정' },
     { img: 1, path: '/', at: [0.39, 0.8], zoom: 1.8, say: '오늘의 브리핑 — 문장마다 <b>출처·수치·규칙</b>' },
-    { img: 2, path: '/payroll', at: [0.386, 0.389], zoom: 2, say: '<b>검산 일치</b> — 화면에서 다시 계산해 서버 금액과 비교' },
-    { img: 3, path: '/submissions', at: [0.4, 0.555], zoom: 1.6, say: '계좌가 바뀐 참여자는 <b>확인 전까지 지급 차단</b>' },
+    { img: 2, path: '/payroll', nav: [0.07, 0.35], at: [0.386, 0.389], zoom: 2, say: '<b>검산 일치</b> — 화면에서 다시 계산해 서버 금액과 비교' },
+    { img: 3, path: '/submissions', nav: [0.05, 0.527], at: [0.4, 0.555], zoom: 1.6, say: '계좌가 바뀐 참여자는 <b>확인 전까지 지급 차단</b>' },
     { img: 4, path: '/', at: [0.5, 0.62], zoom: 1, say: '5분 자리를 비우면 <b>화면을 자동으로 가림</b>' },
   ];
   const tView = byId('t-view'), tCur = byId('t-cursor'), tBub = byId('t-bubble'), tImgs = tView.querySelectorAll('.scene');
   let tTimers = [];
   const later = (ms, fn) => tTimers.push(setTimeout(fn, reduced ? 0 : ms));
   const moveTo = (x, y) => (tCur.style.transform = `translate(${x}px, ${y}px)`);
+  // 누르는 순간 커서가 살짝 눌림 (transform과 별개인 scale 속성)
+  const press = (el) => !reduced && el.animate([{ scale: 1 }, { scale: 0.8 }, { scale: 1 }], { duration: 220 });
   const clickAt = (x, y) => {
+    press(tCur);
     const r = document.createElement('span'); r.className = 't-ripple'; r.style.left = x + 'px'; r.style.top = y + 'px';
     byId('tour').append(r); setTimeout(() => r.remove(), 700);
   };
   const typeInto = (el, text, start) => [...text].forEach((ch, i) => later(start + i * 90, () => (el.textContent += ch)));
+  // 화면이 바뀔 때만 주소 갱신 + 로딩바 (실제 페이지 이동처럼)
+  const showImg = (sc) => {
+    const prev = [...tImgs].findIndex((im) => im.classList.contains('on'));
+    tImgs.forEach((im, i) => im.classList.toggle('on', i === sc.img));
+    byId('t-path').textContent = sc.path;
+    if (prev !== sc.img && prev >= 0) restart(byId('t-load'), 'go');
+  };
   const scene = (n) => {
     tTimers.forEach(clearTimeout); tTimers = [];
     const sc = scenes[n];
-    tImgs.forEach((im, i) => im.classList.toggle('on', i === sc.img));
-    byId('t-path').textContent = sc.path;
     tBub.classList.remove('on');
+    // 메뉴 이동 장면: 이전 화면에서 메뉴를 먼저 누르고 넘어감 (앞으로 갈 때만)
+    const onPrev = sc.nav && tImgs[scenes[n - 1].img].classList.contains('on');
+    let t0 = 0;
+    if (onPrev) {
+      const [nx, ny] = sc.nav;
+      tView.style.transform = 'none';
+      later(100, () => moveTo(nx * W, ny * H)); later(750, () => clickAt(nx * W, ny * H));
+      later(800, () => restart(byId('t-load'), 'go'));
+      t0 = 1100;
+      later(t0, () => { tImgs.forEach((im, i) => im.classList.toggle('on', i === sc.img)); byId('t-path').textContent = sc.path; });
+    } else showImg(sc);
     byId('t-id').textContent = ''; byId('t-pw').textContent = '';
     if (n === 0) {
       // 로그인 이미지(1800x800)를 cover로 그린 좌표: 아이디·비밀번호 칸, 로그인 버튼
@@ -622,14 +645,15 @@
       later(1900, () => moveTo(812, 427)); later(2550, () => clickAt(812, 427));
       typeInto(byId('t-pw'), '●●●●●●●●', 2700);
       later(3500, () => moveTo(812, 483)); later(4150, () => clickAt(812, 483));
+      later(4250, () => restart(byId('t-load'), 'go'));
       return;
     }
     const [fx, fy] = sc.at, x = fx * W, y = fy * H;
     const z = sc.zoom;
-    tView.style.transform = 'none'; // 먼저 축소하며 다음 장면으로
-    later(100, () => moveTo(x, y));
-    later(800, () => { clickAt(x, y); tView.style.transform = `translate(${x - x * z}px, ${y - y * z}px) scale(${z})`; });
-    later(1500, () => {
+    if (!onPrev) tView.style.transform = 'none'; // 먼저 축소하며 다음 장면으로
+    later(t0 + 100, () => moveTo(x, y));
+    later(t0 + 800, () => { clickAt(x, y); tView.style.transform = `translate(${x - x * z}px, ${y - y * z}px) scale(${z})`; });
+    later(t0 + 1500, () => {
       tBub.innerHTML = sc.say;
       tBub.style.left = Math.min(x + 24, W - 470) + 'px';
       tBub.style.top = (y > H - 160 ? y - 110 : y + 36) + 'px';
@@ -644,29 +668,40 @@
   const mScenes = [
     { img: 0, taps: [[0.5, 0.633], [0.5, 0.815]], say: '부서 담당자 계정으로 로그인' },
     { img: 1, taps: [[0.2, 0.508], [0.5, 0.875]], say: '출근·조퇴·연차·결근을 <b>버튼 한 번</b>에' },
-    { img: 2, taps: [[0.5, 0.965], [0.55, 0.6]], say: '월 출석부 자동 생성 — <b>칸을 눌러 수정</b>' },
-    { img: 3, taps: [[0.83, 0.965], [0.5, 0.56]], say: '참여자가 직접 <b>확인서 서명</b>' },
+    { img: 2, nav: true, taps: [[0.5, 0.965], [0.55, 0.6]], say: '월 출석부 자동 생성 — <b>칸을 눌러 수정</b>' },
+    { img: 3, nav: true, taps: [[0.83, 0.965], [0.5, 0.56]], say: '참여자가 직접 <b>확인서 서명</b>' },
     { img: 3, taps: [], say: '같은 <b>검증 규칙 11종</b>을 거쳐 본 시스템으로' },
   ];
   const mBub = byId('m-bubble'), mScreen = byId('mtour');
   let mTimers = [];
   const mLater = (ms, fn) => mTimers.push(setTimeout(fn, reduced ? 0 : ms));
+  const mFinger = byId('m-finger');
   const tap = (fx, fy) => {
+    press(mFinger);
     const r = document.createElement('span'); r.className = 't-ripple'; r.style.left = fx * PW + 'px'; r.style.top = fy * PH + 'px';
     mScreen.append(r); setTimeout(() => r.remove(), 700);
   };
   const mScene = (n) => {
     mTimers.forEach(clearTimeout); mTimers = [];
     const sc = mScenes[n];
-    byId('m-strip').style.transform = `translateX(${-sc.img * PW}px)`;
+    const strip = byId('m-strip'), slideTo = (k) => (strip.style.transform = `translateX(${-k * PW}px)`);
+    // 하단 탭을 누르는 장면: 이전 화면에서 탭을 누른 뒤 넘어감 (앞으로 갈 때만)
+    const navFirst = sc.nav && strip.style.transform === `translateX(${-(sc.img - 1) * PW}px)`;
+    if (!navFirst) slideTo(sc.img);
+    mFinger.classList.remove('on');
     byId('m-steps').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('done', i < n); });
     byId('m-sync').classList.toggle('on', n === 4);
     mBub.classList.remove('on');
     sc.taps.forEach(([x, y], i) => mLater(500 + i * 1300, () => {
+      mFinger.style.transform = `translate(${x * PW}px, ${y * PH}px)`; mFinger.classList.add('on');
+    }));
+    sc.taps.forEach(([x, y], i) => mLater(1000 + i * 1300, () => {
       tap(x, y);
+      if (navFirst && i === 0) mLater(150, () => slideTo(sc.img));
       mBub.classList.remove('on');
       mLater(180, () => { mBub.innerHTML = sc.say; mBub.style.top = y * PH - 30 + 'px'; mBub.classList.add('on'); });
     }));
+    mLater(1000 + sc.taps.length * 1300, () => mFinger.classList.remove('on'));
     if (!sc.taps.length) mLater(300, () => { mBub.innerHTML = sc.say; mBub.style.top = '300px'; mBub.classList.add('on'); });
   };
   slideOf('mtour').addEventListener('enter', (e) => mScene(Math.min(e.detail.step, mScenes.length - 1)));
@@ -724,6 +759,79 @@
   };
   ['c-now', 'c-goal', 'c-staff'].forEach((id) => $(id).addEventListener('input', calc));
   calc();
+  // 직접 만지는 장: 안내 칩 + 5초 동안 아무도 안 만지면 유령 커서가 한 번 시연
+  const ghost = document.createElement('div');
+  ghost.className = 'g-cursor';
+  ghost.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.8 20z" fill="#191f28" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  let gRun = 0;
+  const wait = (ms, run) => new Promise((ok, no) => setTimeout(() => (run === gRun ? ok() : no()), ms));
+  // 슬라이드 안 좌표(1600x900 기준)로 변환: 무대가 --scale로 줄어 있으므로 비율로 나눔
+  const posIn = (sl, el, fx = 0.5, fy = 0.5) => {
+    const a = sl.getBoundingClientRect(), b = el.getBoundingClientRect(), k = a.width / sl.offsetWidth;
+    return [(b.left - a.left + b.width * fx) / k, (b.top - a.top + b.height * fy) / k];
+  };
+  const gMove = (sl, el, fx, fy) => { const [x, y] = posIn(sl, el, fx, fy); ghost.style.transform = `translate(${x}px, ${y}px)`; };
+  const gClick = async (sl, el, run) => {
+    gMove(sl, el); await wait(800, run);
+    press(ghost); el.click(); await wait(900, run);
+  };
+  const gDrag = async (sl, input, targets, run) => {
+    const frac = () => (input.value - input.min) / (input.max - input.min);
+    gMove(sl, input, frac()); await wait(800, run);
+    ghost.classList.add('drag');
+    for (const to of targets) {
+      const from = +input.value, t0 = performance.now();
+      while (true) {
+        const q = Math.min(1, (performance.now() - t0) / 900);
+        input.value = Math.round(from + (to - from) * (1 - (1 - q) ** 3)); input.dispatchEvent(new Event('input'));
+        gMove(sl, input, frac());
+        if (q === 1) break;
+        await wait(16, run);
+      }
+      await wait(700, run);
+    }
+    ghost.classList.remove('drag');
+  };
+  const tries = [
+    { sl: byId('game'), ring: byId('g-start'), zone: byId('game').querySelector('.game-bar'), label: '눌러서 시작', below: true, demo: (sl, run) => gClick(sl, byId('g-start'), run) },
+    { sl: slideOf('pay'), ring: byId('p-h').parentElement, zone: byId('pay'), input: byId('p-h'), label: '좌우로 움직여 보세요', demo: (sl, run) => gDrag(sl, byId('p-h'), [200, 90, 152], run) },
+    { sl: byId('s-vault'), ring: byId('rrn'), zone: byId('s-vault').querySelector('.mask-demo'), minStep: 5, label: '역할을 바꿔 가며 눌러 보세요',
+      demo: async (sl, run) => { await gClick(sl, byId('rrn'), run); await gClick(sl, document.querySelector('.role[data-role="pay"]'), run); await gClick(sl, byId('rrn'), run); } },
+    { sl: byId('s-calc'), ring: byId('c-staff').parentElement, zone: byId('s-calc').querySelector('.calc'), label: '좌우로 움직여 보세요', below: true, demo: (sl, run) => gDrag(sl, byId('c-staff'), [3], run) },
+  ];
+  tries.forEach((t) => {
+    let armed = false, touched = false, idle;
+    const chip = document.createElement('div');
+    chip.className = 'try-chip'; chip.textContent = t.label;
+    const off = () => { clearTimeout(idle); chip.remove(); t.ring.classList.remove('try-ring'); };
+    const stop = () => { off(); gRun++; ghost.classList.remove('on', 'drag'); ghost.remove(); };
+    t.zone.addEventListener('pointerdown', () => { touched = true; stop(); });
+    t.sl.addEventListener('enter', (e) => {
+      if (e.detail.entered) { armed = false; touched = false; }
+      if (e.detail.step < (t.minStep || 0)) { armed = false; return stop(); }
+      if (armed || touched) return;
+      armed = true;
+      // 칸이 단계 공개 애니메이션으로 올라오는 중일 수 있어 자리 잡은 뒤 위치 계산
+      setTimeout(() => {
+        if (!armed || touched || !t.sl.classList.contains('active')) return;
+        const [x, y] = posIn(t.sl, t.ring, 0.5, t.below ? 1 : 0);
+        chip.classList.toggle('below', !!t.below);
+        chip.style.left = x + 'px'; chip.style.top = y + 'px';
+        t.sl.append(chip); t.ring.classList.add('try-ring');
+        if (reduced) return;
+        idle = setTimeout(async () => {
+          off();
+          const run = ++gRun;
+          const [sx, sy] = posIn(t.sl, t.ring, 0.5, 2.2);
+          ghost.classList.add('drag'); ghost.style.transform = `translate(${sx}px, ${sy}px)`;
+          t.sl.append(ghost); void ghost.offsetWidth; ghost.classList.remove('drag'); ghost.classList.add('on');
+          try { await t.demo(t.sl, run); await wait(600, run); ghost.classList.remove('on'); } catch { /* 다른 장으로 넘어가 중단 */ }
+        }, 5000);
+      }, 1200);
+    });
+    t.sl.addEventListener('leave', () => { armed = false; stop(); });
+  });
+
   // app.js가 첫 장을 먼저 그렸으므로, 위젯 연결 후 현재 장에 다시 알림
   if (!isPresenter) slides[cur].dispatchEvent(new CustomEvent('enter', { detail: { step, entered: true } }));
 </script>
