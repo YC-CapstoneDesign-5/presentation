@@ -56,6 +56,21 @@ function countUp(root, entered) {
   });
 }
 
+function toggleFullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+function toggleOverview() { document.body.classList.toggle('overview'); }
+function openPresenter() {
+  const url = location.pathname + '?presenter#' + (cur + 1);
+  if (open(url, 'presenter', 'width=1100,height=700')) return;
+  // 팝업이 막히면 같은 탭에서 여는 링크 안내
+  document.querySelector('.toast')?.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '팝업이 차단됐어요. <a></a>';
+  t.querySelector('a').href = url; t.querySelector('a').target = '_blank'; t.querySelector('a').textContent = '발표자 창 열기';
+  document.body.append(t);
+  setTimeout(() => t.remove(), 6000);
+}
+
 addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea, select')) return;
   const k = e.key;
@@ -63,11 +78,13 @@ addEventListener('keydown', (e) => {
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
   else if (k === 'Home') render(0, 0);
   else if (k === 'End') render(slides.length - 1, 0);
-  else if (k === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-  else if (k === 'o') document.body.classList.toggle('overview');
-  else if (k === 'b') document.body.classList.toggle('blackout');
-  else if (k === 'p') open(location.pathname + '?presenter#' + (cur + 1), 'presenter', 'width=1100,height=700');
-  else if (k === 'r') { startedAt = 0; sessionStorage.removeItem('startedAt'); bc.postMessage({ cur, step, startedAt: 0 }); }
+  else if (e.metaKey || e.ctrlKey || e.altKey) return;
+  // 문자 단축키는 e.code로: 한글 입력 상태에서도 동작
+  else if (e.code === 'KeyF') toggleFullscreen();
+  else if (e.code === 'KeyO') toggleOverview();
+  else if (e.code === 'KeyB') document.body.classList.toggle('blackout');
+  else if (e.code === 'KeyP') openPresenter();
+  else if (e.code === 'KeyR') { startedAt = 0; sessionStorage.removeItem('startedAt'); bc.postMessage({ cur, step, startedAt: 0 }); }
 });
 
 // 개요 모드에서 슬라이드 클릭 → 해당 슬라이드로
