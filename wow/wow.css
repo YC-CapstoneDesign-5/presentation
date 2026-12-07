@@ -55,3 +55,6 @@
 @media (prefers-reduced-motion: reduce) {
   .wow-assemble *, .wow-race *, .wow-pipe * { transition: none !important; }
 }
+
+/* wow3d.js 고급 3D 장면: 컨테이너 크기·위치는 슬라이드에서 지정 */
+.w3d canvas { width: 100%; height: 100%; display: block; }
