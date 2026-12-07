@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>wow 연출 확인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="wow.css">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #191f28; font-family: "Pretendard Variable", sans-serif; }
+  .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--s, 1)); background: #fff; }
+  .bar { position: fixed; left: 12px; top: 12px; z-index: 9; display: flex; gap: 8px; color: #fff; font-size: 13px; align-items: center; }
+  .bar button { font: inherit; border: 0; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .bar button.on { background: #3182f6; color: #fff; }
+</style>
+</head>
+<body>
+<div class="bar"><button data-k="assemble">1 조립</button><button data-k="race">2 레이스</button><button data-k="pipe">3 파이프라인</button><span id="info"></span> · → 다음 단계 · ← 이전 · R 처음부터</div>
+<div class="stage"><div class="slide active" id="host" style="position:absolute;inset:0"></div></div>
+<script type="module">
+  import { mountAssemble, mountRace, mountPipeline } from './wow.js';
+  const fit = () => document.documentElement.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+  const host = document.getElementById('host');
+  const MOUNTS = { assemble: [mountAssemble, 2], race: [mountRace, 1], pipe: [mountPipeline, 1] };
+  let cur, key, step = 0;
+  function show(k) {
+    cur?.destroy();
+    host.className = 'slide active';
+    key = k; step = 0;
+    cur = MOUNTS[k][0](host);
+    cur.play(0);
+    document.querySelectorAll('.bar button').forEach((b) => b.classList.toggle('on', b.dataset.k === k));
+    info();
+  }
+  const info = () => (document.getElementById('info').textContent = `step ${step}/${MOUNTS[key][1]}`);
+  document.querySelectorAll('.bar button').forEach((b) => (b.onclick = () => show(b.dataset.k)));
+  addEventListener('keydown', (e) => {
+    if (e.key === '1') show('assemble'); else if (e.key === '2') show('race'); else if (e.key === '3') show('pipe');
+    else if (e.key === 'ArrowRight') { step = Math.min(MOUNTS[key][1], step + 1); cur.play(step); info(); }
+    else if (e.key === 'ArrowLeft') { step = Math.max(0, step - 1); cur.play(step); info(); }
+    else if (e.key === 'r') { cur.reset(); step = 0; cur.play(0); info(); }
+  });
+  window.wow = { show, get cur() { return cur; }, setStep(s) { step = s; cur.play(s); info(); } };
+  show(new URLSearchParams(location.search).get('k') || 'assemble');
+</script>
+</body>
+</html>
