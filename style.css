@@ -144,8 +144,8 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .big-num.goal { color: var(--blue); }
 
 /* 3장: 60개 부서 파일이 쏟아짐 */
-.rain { position: absolute; right: 140px; top: 92px; display: grid; grid-template-columns: repeat(12, 28px); gap: 4px; }
-.rain i { width: 28px; height: 34px; border-radius: 6px; background: var(--c); position: relative; opacity: 0; transform: translateY(-220px) rotate(calc(var(--r) * 4)); transition: transform .7s var(--spring), opacity .3s var(--ease); }
+.rain { position: absolute; right: 140px; top: 92px; display: grid; grid-template-columns: repeat(12, 20px); gap: 4px; }
+.rain i { width: 20px; height: 24px; border-radius: 6px; background: var(--c); position: relative; opacity: 0; transform: translateY(-220px) rotate(calc(var(--r) * 4)); transition: transform .7s var(--spring), opacity .3s var(--ease); }
 .rain i::after { content: ""; position: absolute; inset: 9px 6px; background: repeating-linear-gradient(rgba(255,255,255,.75) 0 2px, transparent 2px 6px); }
 .rain.go i { opacity: 1; transform: rotate(var(--r)); transition-delay: calc(var(--i) * 20ms); }
 
@@ -347,3 +347,12 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 #sp.now-5 .docs i { opacity: 1; transform: rotate(calc((var(--d) - 2) * 16deg)); transition-delay: calc(.4s + var(--d) * 70ms); }
 .d-badge { position: absolute; left: -36px; top: -190px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 38px; background: radial-gradient(circle at 35% 30%, #6aa8ff, var(--blue) 55%, #1b64da); box-shadow: 0 16px 32px rgba(49, 130, 246, .4); opacity: 0; transform: scale(.3); transition: opacity .4s var(--ease), transform .6s var(--spring); }
 #sp.now-5 .d-badge { opacity: 1; transform: none; transition-delay: 1s; }
+
+/* 비교 표 */
+table.cmp { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 26px; }
+.cmp th { text-align: left; font-size: 22px; color: var(--grey-500); font-weight: 700; padding: 0 24px 16px; }
+.cmp th.blue { color: var(--blue); }
+.cmp td { padding: 22px 24px; border-top: 1px solid var(--grey-100); color: var(--grey-500); }
+.cmp td:first-child { color: var(--grey-900); font-weight: 700; width: 200px; }
+.cmp td:last-child { color: var(--grey-900); font-weight: 700; background: var(--blue-50); }
+.cmp tr:last-child td:last-child { border-radius: 0 0 16px 16px; }
