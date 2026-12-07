@@ -371,10 +371,10 @@
 <!-- 16. 마무리 -->
 <section class="slide dark" data-min="0.5" data-title="마무리" id="end"
   data-notes="정리하겠습니다. 행정 구조대는 담당자의 한 달 중 5일을 1일로 줄이는 것을 목표로, 근거를 보여주고 확정은 사람이 하는 정산 시스템입니다. QR로 데모를 직접 열어보실 수 있습니다. 감사합니다. 질문 받겠습니다.">
-  <div id="finale3d" style="position:absolute;inset:0;z-index:0"></div>
-  <h1 style="font-size:88px;position:relative;z-index:1">매달 <span class="muted">5일</span>을,<br><span class="blue">1일</span>로.</h1>
-  <p class="sub" style="position:relative;z-index:1">근거는 보여주고, 확정은 사람이 하는 정산</p>
-  <div style="display:flex;gap:48px;margin-top:56px;align-items:center;position:relative;z-index:1">
+  <p class="fin-pre">매달 정산에 쓰는 시간</p>
+  <h1 class="fin"><span class="roll" aria-label="5일에서 1일로"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span><span class="fin-unit">일</span></h1>
+  <p class="sub fin-sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
+  <div class="fin-foot" style="display:flex;gap:48px;margin-top:48px;align-items:center">
     <img class="qr" src="assets/qr-demo.svg" alt="데모 QR">
     <div style="text-align:left"><div style="font-size:28px;font-weight:700">데모 바로 열기</div><div class="cap" style="margin-top:8px">haengjeong-rescue-web.vercel.app</div><div style="font-size:40px;font-weight:700;margin-top:32px">감사합니다 · Q&amp;A</div></div>
   </div>
@@ -386,9 +386,9 @@
 <script src="app.js"></script>
 <script type="module">
   import { mountPipeline } from './wow/wow.js';
-  import { mountHero3D, mountVault3D, mountFinale3D } from './wow/wow3d.js';
+  import { mountHero3D, mountVault3D } from './wow/wow3d.js';
   if (!new URLSearchParams(location.search).has('presenter')) {
-    for (const [sid, id, mount] of [['cover', 'hero3d', mountHero3D], ['s-vault', 'vault3d', mountVault3D], ['end', 'finale3d', mountFinale3D]]) {
+    for (const [sid, id, mount] of [['cover', 'hero3d', mountHero3D], ['s-vault', 'vault3d', mountVault3D]]) {
       const w = mount(document.getElementById(id)), sl = document.getElementById(sid);
       sl.addEventListener('enter', (e) => w.play(e.detail.step));
       if (sl.classList.contains('active')) w.play(0);
