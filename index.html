@@ -7,6 +7,7 @@
 <meta property="og:title" content="행정 구조대 — 매달 5일을 1일로">
 <meta property="og:description" content="사업 참여자 인건비 정산을 한 화면에서. YC 캡스톤디자인 5팀">
 <meta property="og:image" content="assets/social-preview.png">
+<link rel="preload" href="assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <style>
   /* 슬라이드 전용 */
@@ -72,11 +73,11 @@
   <div class="cal" id="cal"></div>
   <p class="sub step">인건비 4일 + 4대보험 1일 — <b>한 달 근무일(20일)의 1/4</b></p>
   <p class="sub step blue" style="margin-top:8px"><b>행정 구조대 목표: 월 1일 이내</b></p>
-  <p class="cap" style="margin-top:20px">출처: 요구사항 정의서 NFR-03 · 1일은 목표치(현장 실측 전)</p>
+  <p class="cap" style="margin-top:20px">출처: 요구사항 정의서 NFR-03 (담당 부서와 협의한 현행 소요) · 1일은 목표치, 현장 실측 전</p>
 </section>
 
 <!-- 3. 문제 -->
-<section class="slide" data-min="1" data-title="왜 오래 걸리나"
+<section class="slide" data-min="0.75" data-title="왜 오래 걸리나"
   data-notes="왜 이렇게 오래 걸릴까요. 사람이 느려서가 아니라 구조 때문입니다. / [→ 60개 부서] 첫째, 60개 부서가 서식을 제각각 냅니다. 담당자가 손으로 하나씩 맞춰 붙입니다. / [→ 고지서] 둘째, 수천 명이 섞인 4대보험 고지서에서 우리 사업 참여자만 골라내야 합니다. / [→ 7일] 셋째, 시간이 없습니다. 이 모든 일이 마감 주간에 몰리고, 동시 접속은 70명입니다. / [→ 일정] 24일 요청, 29일 마감, 30일 독촉, 1일 지급. 일주일 안에 끝내야 합니다.">
   <p class="eyebrow">문제</p>
   <h2>정산이 오래 걸리는 이유는<br>사람이 아니라 <span class="blue">구조</span>에 있습니다</h2>
@@ -93,9 +94,10 @@
 
 <!-- 4. 체험: 오류 찾기 -->
 <section class="slide" data-min="1" data-title="오류 찾기 체험" id="game" data-act="[10초 시작] 누르고, 끝나면 [검사] 누르기"
-  data-notes="직접 해보시죠. 이 표에 오류가 5개 숨어 있습니다. 10초 드립니다. (시작 버튼) ... 몇 개 찾으셨나요? 담당자는 이걸 60개 부서, 수백 줄에서 매달 합니다. 이제 행정 구조대로 검사해 보겠습니다. (검사 버튼) 주민번호 오타, 하루 13시간 근무, 중복 제출, 명단에 없는 사람, 엑셀 금액 계산 오류까지 바로 찾습니다.">
+  data-notes="직접 해보시죠. 이 표에 오류가 5개 숨어 있습니다. 위에 이번 달 참여자 명단도 있습니다. 10초 드립니다. (시작 버튼) ... 몇 개 찾으셨나요? 담당자는 이걸 60개 부서, 수백 줄에서 매달 합니다. 이제 행정 구조대로 검사해 보겠습니다. (검사 버튼) 주민번호 오타, 하루 13시간 근무, 중복 제출, 명단에 없는 사람, 엑셀 금액 계산 오류까지 바로 찾습니다.">
   <p class="eyebrow">직접 찾아보세요</p>
   <h2 style="font-size:52px">이 표에 오류가 <span class="red">5개</span> 있습니다. 10초 드릴게요.</h2>
+  <p class="roster">이번 달 참여자 명단 <b>김민준</b><b>이서연</b><b>박지호</b><b>최예린</b><b>강도윤</b></p>
   <table class="sheet">
     <thead><tr><th>성명</th><th>주민번호</th><th>근무일</th><th>일 근무</th><th>시급</th><th>지급액</th></tr></thead>
     <tbody>
@@ -168,7 +170,7 @@
 
 <!-- 6-2. 웹 둘러보기 (실제 화면 캡처로 시연) -->
 <section class="slide center" data-min="1.5" data-title="웹 둘러보기" id="tour-slide" style="padding:44px 140px"
-  data-notes="[로그인] 실제 배포된 화면으로 하루 업무를 따라가 보겠습니다. 담당자 계정으로 로그인합니다. / [→ 대시보드] 로그인하면 월 마감 5단계가 먼저 보입니다. 지금은 3번 인건비 계산이 빨간색, 원천 자료가 바뀌어 재계산이 필요하다는 이유까지 나옵니다. / [→ 브리핑] 아래 오늘의 브리핑은 할 일을 문장으로 정리하고, 문장마다 근거를 펼쳐 볼 수 있습니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 '검산 일치' 배지가 보입니다. / [→ 부서 포털] 부서는 포털에서 제출하고, 계좌가 바뀐 참여자는 확인 전까지 지급 확정이 막힙니다. / [→ 자리 비움] 5분 자리를 비우면 개인정보 화면을 자동으로 가립니다.">
+  data-notes="[로그인] 배포한 웹의 실제 화면을 캡처해서, 예시 데이터로 하루 업무를 따라가 보겠습니다. 담당자 계정으로 로그인합니다. / [→ 대시보드] 로그인하면 월 마감 5단계가 먼저 보입니다. 지금은 3번 인건비 계산이 빨간색, 원천 자료가 바뀌어 재계산이 필요하다는 이유까지 나옵니다. / [→ 브리핑] 아래 오늘의 브리핑은 할 일을 문장으로 정리하고, 문장마다 근거를 펼쳐 볼 수 있습니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 '검산 일치' 배지가 보입니다. / [→ 부서 포털] 부서는 포털에서 제출하고, 계좌가 바뀐 참여자는 확인 전까지 지급 확정이 막힙니다. / [→ 자리 비움] 5분 자리를 비우면 개인정보 화면을 자동으로 가립니다.">
   <div class="browser">
     <div class="b-bar"><i></i><i></i><i></i><div class="b-url"><svg class="line-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--grey-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>&nbsp;haengjeong-rescue-web.vercel.app<span id="t-path">/login</span></div></div>
     <div class="b-load" id="t-load"></div>
@@ -210,8 +212,8 @@
 </section>
 
 <!-- 8. 차별점2: 계산 근거 -->
-<section class="slide tint" data-min="1" data-title="계산 근거" data-act="근무시간 슬라이더 움직이기"
-  data-notes="두 번째, 금액을 믿을 수 있게 만들었습니다. 금액이 기본급, 주휴, 공제, 실지급 순서로 어떻게 쌓였는지 그대로 보여줍니다. (슬라이더를 움직이며) 근무시간을 바꾸면 막대가 다시 쌓이고, 화면에서 다시 계산한 값이 서버 금액과 같으면 &#x27;검산 일치&#x27;가 뜹니다. 이 위젯은 단순화한 예시입니다. 실제 시스템은 적용한 규칙 버전까지 남기고, 소수 오차 없는 Decimal로만 계산합니다. 목표는 수기 정산과 1원 단위 일치입니다.">
+<section class="slide tint" data-min="0.75" data-title="계산 근거" data-act="근무시간 슬라이더 움직이기"
+  data-notes="두 번째, 금액을 믿을 수 있게 만들었습니다. 금액이 기본급, 주휴, 공제, 실지급 순서로 어떻게 쌓였는지 그대로 보여줍니다. (슬라이더를 움직이며) 근무시간을 바꾸면 막대가 다시 쌓입니다. 이 위젯은 발표용으로 단순화한 계산기입니다. 실제 시스템은 오른쪽 화면처럼 항목마다 서버 금액을 화면에서 다시 계산해 &#x27;검산 일치&#x27;를 표시하고, 적용한 규칙 버전까지 남기고, 소수 오차 없는 Decimal로만 계산합니다. 목표는 수기 정산과 1원 단위 일치입니다.">
   <div class="split">
     <div>
       <p class="eyebrow">차별점 ②</p>
@@ -223,7 +225,7 @@
           <div>기본급<b id="p-base">0</b></div><div>주휴수당<b id="p-hol">0</b></div>
           <div>공제<b id="p-ded" class="red">0</b></div><div>실지급<b id="p-net" class="blue">0</b></div>
         </div>
-        <div class="foot"><small style="font-size:15px">시급 10,030원 · 단순화 예시<br>(주휴 = 주 15시간 이상이면 근무시간의 1/5, 공제 = 9.4% 가정)</small><span class="ok-badge" id="p-ok">검산 일치 ✓</span></div>
+        <div class="foot"><small style="font-size:15px;line-height:1.5">발표용 단순화 계산기 · 시급 10,030원<br>주휴: 주 15시간 이상이면 근무시간의 1/5 · 공제 9.4% 가정</small><span class="ok-badge" id="p-ok">예시 계산 일치 ✓</span></div>
       </div>
     </div>
     <img class="shot" src="assets/payroll-breakdown.jpg" alt="계산 근거 보기 화면">
@@ -232,13 +234,13 @@
 
 <!-- 9. 차별점3: 사람이 확정 -->
 <section class="slide dark center" data-min="0.5" data-title="사람이 확정"
-  data-notes="세 번째, 가장 중요하게 생각한 원칙입니다. 시스템은 찾기만 하고, 확정은 사람이 합니다. / [→ 확인 필요] OCR이 애매하게 읽었거나, 보험 매칭이 불확실하거나, 계좌가 바뀌었으면 자동으로 넘기지 않고 &#x27;확인 필요&#x27;로 남깁니다. / [→ 원본 추적] 모든 값은 원본 파일의 시트와 행까지 따라갈 수 있습니다. / [→ 감사 로그] 누가, 언제, 무엇을, 왜 바꿨는지 지울 수 없게 남습니다. 돈을 다루는 행정에서는 자동화보다 책임 소재가 먼저라고 봤습니다.">
+  data-notes="세 번째, 가장 중요하게 생각한 원칙입니다. 시스템은 찾기만 하고, 확정은 사람이 합니다. / [→ 확인 필요] OCR이 애매하게 읽었거나, 보험 매칭이 불확실하거나, 계좌가 바뀌었으면 자동으로 넘기지 않고 &#x27;확인 필요&#x27;로 남깁니다. / [→ 원본 추적] 모든 값은 원본 파일의 시트와 행까지 따라갈 수 있습니다. / [→ 감사 로그] 누가, 언제, 무엇을, 왜 바꿨는지 전후 값과 함께 변경 이력으로 남습니다. 돈을 다루는 행정에서는 자동화보다 책임 소재가 먼저라고 봤습니다.">
   <p class="eyebrow">차별점 ③</p>
   <h2>시스템은 찾고,<br><span class="blue">확정은 사람이</span> 합니다</h2>
   <div class="grid g3" style="width:100%;text-align:left">
     <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><h3>확인 필요</h3><p style="color:#b0b8c1">OCR 미판독·보험 매칭·계좌 변경은 자동 확정 금지</p></div>
     <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h3>원본 추적</h3><p style="color:#b0b8c1">오류를 누르면 원본 파일·시트·행으로 이동</p></div>
-    <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg><h3>감사 로그</h3><p style="color:#b0b8c1">누가·언제·전후 값·사유, 수정·삭제 불가</p></div>
+    <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg><h3>감사 로그</h3><p style="color:#b0b8c1">누가·언제·전후 값·사유를 변경 이력으로 기록</p></div>
   </div>
 </section>
 
@@ -249,7 +251,7 @@
 </section>
 
 <!-- 10. 모바일 전자출결 둘러보기 -->
-<section class="slide" data-min="1" data-title="모바일 전자출결" id="mtour-slide"
+<section class="slide" data-min="0.75" data-title="모바일 전자출결" id="mtour-slide"
   data-notes="[로그인] 현장은 휴대폰입니다. 부서 담당자가 전자출결 앱에 로그인합니다. / [→ 일별 출결] 오늘 출근한 참여자를 버튼 한 번으로 기록합니다. 출근·조퇴·연차·결근. / [→ 월 출석부] 한 달 출석부가 자동으로 만들어지고, 칸을 누르면 그날 출결을 고칠 수 있습니다. / [→ 서명] 월말엔 참여자가 휴대폰으로 출석 확인서에 서명합니다. 금액이 바뀌면 다시 서명을 받습니다. / [→ 반영] 이렇게 입력된 출결은 엑셀과 똑같은 검증 규칙 11종을 거쳐 본 시스템에 들어갑니다. 주소는 화면 아래에 있습니다.">
   <div class="split" style="grid-template-columns:1fr 420px;gap:96px">
     <div>
@@ -277,7 +279,7 @@
 </section>
 
 <!-- 11. 보안 -->
-<section class="slide" data-min="1" data-title="개인정보 보호" id="s-vault" data-act="마지막 단계: 부서 담당자로 주민번호 클릭 → 인건비 담당자로 바꿔 다시 클릭"
+<section class="slide" data-min="0.75" data-title="개인정보 보호" id="s-vault" data-act="마지막 단계: 부서 담당자로 주민번호 클릭 → 인건비 담당자로 바꿔 다시 클릭"
   data-notes="주민번호와 계좌를 다루니까 보안은 기본입니다. / [→ AES-256] 주민번호와 계좌는 AES-256으로 암호화해 저장하고, 화면에서는 가립니다. / [→ 5회] 로그인 5회 실패하면 잠기고, 30분 동안 아무것도 안 하면 로그아웃됩니다. / [→ 역할 5개] 역할 5개로 권한을 나누고, 서버에서 다시 확인합니다. / [→ 외부 전송 0] OCR까지 서버 안에서 처리하고 밖으로 보내지 않습니다. / [→ 데모] (부서 담당자를 고르고 주민번호 클릭) 권한이 없으면 이렇게 막힙니다. (인건비 담당자로 바꿔 클릭) 권한이 있어도 잠깐만 보이고, 본 기록이 남습니다.">
   <p class="eyebrow">신뢰</p>
   <div id="vault3d" style="position:absolute;right:110px;top:20px;width:400px;height:400px"></div>
@@ -296,23 +298,36 @@
 </section>
 
 <!-- 12. 검증된 수치 -->
-<section class="slide tint" data-min="1" data-title="숫자로 검증"
-  data-notes="말로만 하지 않았습니다. 마감 날을 미리 겪어봤습니다. / [→ 70명] 부서 100개, 참여자 2,000명 데이터를 만들고 70명이 동시에 60초 동안 쓰게 했습니다. / [→ 0건] 오류는 0건이었습니다. 응답 중앙값은 0.5초 안쪽입니다. / [→ 2.12초] 1,000줄짜리 엑셀 검증은 가장 오래 걸린 경우도 2.12초, 기준 30초의 14분의 1입니다. / [→ 515개] 백엔드 자동 테스트는 515개입니다. / [→ 출처] 수치는 모두 저장소의 성능 문서에 있습니다.">
+<section class="slide tint" data-min="0.75" data-title="숫자로 검증"
+  data-notes="말로만 하지 않았습니다. 마감 날을 미리 겪어봤습니다. / [→ 70명] 부서 100개, 참여자 2,000명 데이터를 만들고 70명이 동시에 60초 동안 쓰게 했습니다. / [→ 0건] 요청 6,859건 중 HTTP 오류는 0건, 응답 중앙값은 0.5초 안쪽입니다. / [→ 2.12초] 1,000줄짜리 엑셀 검증은 가장 오래 걸린 경우도 2.12초, 기준 30초의 14분의 1입니다. / [→ 515개] 백엔드 자동 테스트는 515개입니다. / [→ 측정 조건] 다만 개발 서버 한 대에서 부하 발생기까지 같이 돌린 결과입니다. 운영 환경 측정은 다음 장에서 말씀드릴 과제입니다.">
   <p class="eyebrow">검증</p>
   <h2>마감 날을 <span class="blue">미리</span> 겪어봤습니다</h2>
   <div class="grid g4" style="margin-top:36px">
-    <div class="card white step"><div class="num blue"><span data-count="70">70</span><small>명</small></div><p>동시 접속 60초 부하 테스트</p></div>
-    <div class="card white step"><div class="num green"><span data-count="0">0</span><small>건</small></div><p>오류 (부서 100·참여자 2,000)</p></div>
+    <div class="card white step"><div class="num blue"><span data-count="70">70</span><small>명</small></div><p>동시 접속 60초 (부서 100·참여자 2,000)</p></div>
+    <div class="card white step"><div class="num green"><span data-count="0">0</span><small>건</small></div><p>HTTP 오류 (요청 6,859건)</p></div>
     <div class="card white step"><div class="num"><span data-count="2.12" data-dec="2">2.12</span><small>초</small></div><p>엑셀 1,000행 검증 (기준 30초의 1/14)</p></div>
     <div class="card white step"><div class="num"><span data-count="515">515</span><small>개</small></div><p>백엔드 자동 테스트</p></div>
   </div>
   <canvas id="load" width="1320" height="200" aria-label="부하 테스트 시뮬레이션"></canvas>
-  <p class="cap step" style="margin-top:20px">출처: Back/docs/PERFORMANCE.md · API 4프로세스 기준 응답 중앙값 0.41~0.48초</p>
+  <p class="cap step" style="margin-top:20px">측정 조건: 서버 1대(4 vCPU)에서 API·DB·부하 발생기 함께 실행 · 가짜 데이터 · API 4프로세스 · 출처 Back/docs/PERFORMANCE.md</p>
+</section>
+
+<!-- 13-2. 한계와 다음 -->
+<section class="slide tint" data-min="0.5" data-title="한계와 다음 계획" id="s-next"
+  data-notes="솔직하게 말씀드리겠습니다. 5일을 1일로는 아직 목표치이고, 실제 업무에서 재 본 적은 없습니다. / [→ 시범 운영] 그래서 다음 단계는 시범 운영입니다. 실제 담당자와 한 달 마감을 같이 돌려 업무시간을 비교하겠습니다. / [→ OCR] 스캔 출석부 한 장을 60초 안에 처리하는지도 재겠습니다. / [→ 부하] 운영 서버와 부하 발생기를 분리해 다시 측정하겠습니다. / [→ 출처] 이 계획도 저장소 로드맵에 있습니다.">
+  <p class="eyebrow">한계와 다음 계획</p>
+  <h2 style="font-size:56px">아직 <span class="blue">목표</span>입니다.<br>그래서 다음은 실측입니다</h2>
+  <div class="grid g3">
+    <div class="card white step"><span class="pill">다음 ①</span><h3 style="margin-top:18px">시범 운영</h3><p>실제 담당자와 한 달 마감을 같이 돌려 업무시간 전후 비교</p></div>
+    <div class="card white step"><span class="pill">다음 ②</span><h3 style="margin-top:18px">OCR 실측</h3><p>스캔 출석부 1장 60초 기준 충족 여부 측정</p></div>
+    <div class="card white step"><span class="pill">다음 ③</span><h3 style="margin-top:18px">운영 부하</h3><p>운영 서버와 부하 발생기를 분리해 다시 측정</p></div>
+  </div>
+  <p class="cap step" style="margin-top:28px">출처: ROADMAP.md Phase 9 · PERFORMANCE.md "남은 측정"</p>
 </section>
 
 <!-- 13. 효과 계산기 -->
 <section class="slide" data-min="0.5" data-title="효과 계산기" id="s-calc" data-act="담당자 수 슬라이더를 3명으로"
-  data-notes="그래서 얼마나 아낄 수 있을까요. 지금 5일 걸리는 일을 목표인 1일로 줄이면, 담당자 1명당 1년에 48일, 근무일로 두 달 이상입니다. (슬라이더를 움직이며) 담당자가 3명인 기관이면 144일입니다. 아직 현장 실측 전이라 '목표 기준'이라는 점은 분명히 말씀드립니다.">
+  data-notes="그럼 목표대로 되면 얼마나 아낄까요. 지금 5일 걸리는 일을 목표인 1일로 줄이면, 담당자 1명당 1년에 48일, 근무일로 두 달 이상입니다. (슬라이더를 움직이며) 담당자가 3명인 기관이면 144일입니다. 앞에서 말씀드린 대로 실측 전 목표 기준입니다.">
   <p class="eyebrow">기대 효과 · 목표 기준</p>
   <h2 style="font-size:56px">우리 기관이라면 얼마나 아낄까?</h2>
   <div class="calc">
@@ -329,19 +344,6 @@
   </div>
 </section>
 
-<!-- 13-2. 한계와 다음 -->
-<section class="slide tint" data-min="0.5" data-title="한계와 다음 계획" id="s-next"
-  data-notes="솔직하게 말씀드리겠습니다. 5일을 1일로는 아직 목표치이고, 실제 업무에서 재 본 적은 없습니다. / [→ 시범 운영] 그래서 다음 단계는 시범 운영입니다. 실제 담당자와 한 달 마감을 같이 돌려 업무시간을 비교하겠습니다. / [→ OCR] 스캔 출석부 한 장을 60초 안에 처리하는지도 재겠습니다. / [→ 부하] 운영 서버와 부하 발생기를 분리해 다시 측정하겠습니다. / [→ 출처] 이 계획도 저장소 로드맵에 있습니다.">
-  <p class="eyebrow">한계와 다음 계획</p>
-  <h2 style="font-size:56px">아직 <span class="blue">목표</span>입니다.<br>그래서 다음은 실측입니다</h2>
-  <div class="grid g3">
-    <div class="card white step"><span class="pill">다음 ①</span><h3 style="margin-top:18px">시범 운영</h3><p>실제 담당자와 한 달 마감을 같이 돌려 업무시간 전후 비교</p></div>
-    <div class="card white step"><span class="pill">다음 ②</span><h3 style="margin-top:18px">OCR 실측</h3><p>스캔 출석부 1장 60초 기준 충족 여부 측정</p></div>
-    <div class="card white step"><span class="pill">다음 ③</span><h3 style="margin-top:18px">운영 부하</h3><p>운영 서버와 부하 발생기를 분리해 다시 측정</p></div>
-  </div>
-  <p class="cap step" style="margin-top:28px">출처: ROADMAP.md Phase 9 · PERFORMANCE.md "남은 측정"</p>
-</section>
-
 <!-- 14. 기술 -->
 <section class="slide" data-min="0.5" data-title="기술 스택" id="s-tech"
   data-notes="기술은 간단히만. 백엔드는 FastAPI와 PostgreSQL, 대량 검증·OCR·마감 독촉은 Celery와 Redis로 비동기 처리합니다. OCR은 PaddleOCR 한국어 모델을 서버 안에서 돌립니다. 프론트는 React 19입니다.">
@@ -352,12 +354,12 @@
     <div class="card"><h3>서버</h3><div class="stack"><span>FastAPI</span><span>PostgreSQL 16</span><span>Celery · Redis</span><span>Decimal 계산</span></div></div>
     <div class="card"><h3>문서·OCR</h3><div class="stack"><span>PaddleOCR</span><span>OpenCV</span><span>openpyxl</span><span>hwpx 출력</span></div></div>
   </div>
-  <p class="sub" style="font-size:24px">Back 저장소 PR <b>86개</b> · 이슈 <b>50개</b> · 앱 코드 약 1.5만 줄 + 테스트 1.2만 줄</p>
+  <p class="sub" style="font-size:24px">저장소 7개 · PR <b>118개</b> · 이슈 <b>55개</b> · 서버 코드 약 1.5만 줄 + 테스트 1.2만 줄</p>
 </section>
 
 <!-- 15. 팀 -->
-<section class="slide tint" data-min="0.5" data-title="팀" id="s-team"
-  data-notes="함께한 일곱 명입니다. 이규빈 PM이 일정과 요구사항을 맡았고, 박희동 님이 UI/UX와 데이터 그리드를 설계했습니다. 프론트엔드는 황규빈 님이 대시보드와 재계산 화면을, 제성준 님이 엑셀 업로드와 매핑 마법사를 만들었습니다. 백엔드는 김정운 님이 도메인 설계와 API를, 김준승 님이 검증 규칙 엔진을 맡았고, 황원경 님이 기술 명세와 문서를 정리했습니다.">
+<section class="slide tint" data-min="0.25" data-title="팀" id="s-team"
+  data-notes="함께한 일곱 명입니다. 기획과 디자인은 이규빈 PM과 박희동, 프론트엔드는 황규빈과 제성준, 백엔드는 김정운과 김준승, 문서는 황원경이 맡았습니다.">
   <p class="eyebrow">팀</p>
   <h2 style="font-size:56px">캡스톤디자인 5팀</h2>
   <div class="grid g4 team">
@@ -368,19 +370,20 @@
     <div class="card white"><span class="pill">Backend</span><b style="margin-top:14px">김정운</b><p>도메인 설계 · REST API</p></div>
     <div class="card white"><span class="pill">Backend</span><b style="margin-top:14px">김준승</b><p>검증 룰 엔진 · 정합성</p></div>
     <div class="card white"><span class="pill">Docs</span><b style="margin-top:14px">황원경</b><p>기술 명세 · 아키텍처 · API 문서</p></div>
+    <div class="card team-sum"><b>7명 · 저장소 7개</b><p>PR 118개 · 이슈 55개로<br>함께 만들었습니다</p></div>
   </div>
 </section>
 
 <!-- 16. 마무리 -->
 <section class="slide dark" data-min="0.5" data-title="마무리" id="end"
-  data-notes="정리하겠습니다. 담당자의 한 달 중 정산에 쓰는 5일을 1일로. 오른쪽 달력처럼, 1년이면 48일을 돌려받는 것이 목표입니다. 근거는 보여주고, 확정은 사람이 하는 정산. 그게 행정 구조대입니다. QR로 데모를 직접 열어보실 수 있습니다. 감사합니다. 질문 받겠습니다.">
+  data-notes="정리하겠습니다. 담당자의 한 달 중 정산에 쓰는 5일을 1일로. 오른쪽 달력처럼, 1년이면 48일을 돌려받는 것이 목표입니다. 근거는 보여주고, 확정은 사람이 하는 정산. 그게 행정 구조대입니다. 왼쪽 QR로 데모와 발표자료를 다시 보실 수 있습니다. 감사합니다. 질문 받겠습니다.">
   <div class="fin-wrap">
     <div>
   <p class="fin-pre">매달 정산에 쓰는 시간</p>
     <h1 class="fin"><span class="roll" aria-label="5일에서 1일로"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span><span class="fin-unit">일</span></h1>
     <p class="sub fin-sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
     <div class="fin-foot" style="display:flex;gap:32px;margin-top:48px;align-items:center">
-      <figure class="qr-pair"><img class="qr" src="assets/qr-demo.svg" alt="데모 QR"><figcaption>데모 열기</figcaption></figure>
+      <figure class="qr-pair" id="qr-demo"><img class="qr" src="assets/qr-demo.svg" alt="데모 QR"><figcaption>데모 열기</figcaption></figure>
       <figure class="qr-pair"><img class="qr" src="assets/qr-deck.svg" alt="발표자료 QR"><figcaption>발표자료 다시 보기</figcaption></figure>
       <div style="text-align:left;font-size:40px;font-weight:700">감사합니다<br>Q&amp;A</div>
     </div>
@@ -402,16 +405,15 @@
 <script type="module">
   import { mountPipeline } from './wow/wow.js';
   import { mountHero3D, mountVault3D } from './wow/wow3d.js';
+  // 3D·애니메이션이 실패해도(WebGL 없음 등) 발표는 계속: 빈 칸은 CSS 대체 그림이 채움
   if (!new URLSearchParams(location.search).has('presenter')) {
-    for (const [sid, id, mount] of [['cover', 'hero3d', mountHero3D], ['s-vault', 'vault3d', mountVault3D]]) {
-      const w = mount(document.getElementById(id)), sl = document.getElementById(sid);
-      sl.addEventListener('enter', (e) => w.play(e.detail.step));
-      if (sl.classList.contains('active')) w.play(0);
-    }
-    for (const [id, mount] of [['pipe', mountPipeline]]) {
-      const w = mount(document.getElementById(id)), sl = document.getElementById('s-' + id);
-      sl.addEventListener('enter', (e) => w.play(e.detail.step));
-      if (sl.classList.contains('active')) w.play(0); // #n 으로 바로 들어온 경우
+    for (const [sid, id, mount] of [['cover', 'hero3d', mountHero3D], ['s-vault', 'vault3d', mountVault3D], ['s-pipe', 'pipe', mountPipeline]]) {
+      const box = document.getElementById(id), sl = document.getElementById(sid);
+      try {
+        const w = mount(box);
+        sl.addEventListener('enter', (e) => w.play(e.detail.step));
+        if (sl.classList.contains('active')) w.play(0); // #n 으로 바로 들어온 경우
+      } catch (err) { box.replaceChildren(); console.warn(id, err); }
     }
   }
 </script>
@@ -539,7 +541,7 @@
     for (const k in shown) tween(k, r[k]);
     byId('p-ok').classList.remove('pop');
     clearTimeout(payTimer);
-    payTimer = setTimeout(() => restart(byId('p-ok'), 'pop'), 650); // 화면 재계산 = 서버 금액 확인 연출
+    payTimer = setTimeout(() => restart(byId('p-ok'), 'pop'), 650); // 발표용 예시: 실제 앱의 검산 배지를 흉내 냄
   };
   byId('p-h').addEventListener('input', pay);
   slideOf('pay').addEventListener('leave', () => clearTimeout(payTimer));
@@ -799,13 +801,29 @@
       demo: async (sl, run) => { await gClick(sl, byId('rrn'), run); await gClick(sl, document.querySelector('.role[data-role="pay"]'), run); await gClick(sl, byId('rrn'), run); } },
     { sl: byId('s-calc'), ring: byId('c-staff').parentElement, zone: byId('s-calc').querySelector('.calc'), label: '좌우로 움직여 보세요', below: true, demo: (sl, run) => gDrag(sl, byId('c-staff'), [3], run) },
   ];
+  // 데모 서버가 불안정한 날은 주소에 ?nodemo 를 붙여 데모 QR을 숨김
+  if (new URLSearchParams(location.search).has('nodemo')) byId('qr-demo').remove();
   tries.forEach((t) => {
-    let armed = false, touched = false, idle;
+    let armed = false, touched = false, idle, running = false;
     const chip = document.createElement('div');
     chip.className = 'try-chip'; chip.textContent = t.label;
     const off = () => { clearTimeout(idle); chip.remove(); t.ring.classList.remove('try-ring'); };
-    const stop = () => { off(); gRun++; ghost.classList.remove('on', 'drag'); ghost.remove(); };
+    const stop = () => { off(); gRun++; running = false; ghost.classList.remove('on', 'drag'); ghost.remove(); };
+    const play = async () => {
+      if (running || !t.sl.classList.contains('active') || (t.minStep && step < t.minStep)) return;
+      off(); running = true;
+      const run = ++gRun;
+      const [sx, sy] = posIn(t.sl, t.ring, 0.5, 2.2);
+      ghost.classList.add('drag'); ghost.style.transform = `translate(${sx}px, ${sy}px)`;
+      t.sl.append(ghost); void ghost.offsetWidth; ghost.classList.remove('drag'); ghost.classList.add('on');
+      try { await t.demo(t.sl, run); await wait(600, run); ghost.classList.remove('on'); } catch { /* 중단됨 */ }
+      running = false;
+    };
+    // 발표자가 말하는 동안 끼어들지 않게: 마우스가 5초 멈춰 있을 때만 시연
+    const rearm = () => { clearTimeout(idle); if (armed && !touched && !reduced) idle = setTimeout(play, 5000); };
     t.zone.addEventListener('pointerdown', () => { touched = true; stop(); });
+    t.sl.addEventListener('pointermove', () => { if (running) stop(); else rearm(); });
+    t.sl.addEventListener('demo', () => { touched = false; play(); });
     t.sl.addEventListener('enter', (e) => {
       if (e.detail.entered) { armed = false; touched = false; }
       if (e.detail.step < (t.minStep || 0)) { armed = false; return stop(); }
@@ -818,15 +836,7 @@
         chip.classList.toggle('below', !!t.below);
         chip.style.left = x + 'px'; chip.style.top = y + 'px';
         t.sl.append(chip); t.ring.classList.add('try-ring');
-        if (reduced) return;
-        idle = setTimeout(async () => {
-          off();
-          const run = ++gRun;
-          const [sx, sy] = posIn(t.sl, t.ring, 0.5, 2.2);
-          ghost.classList.add('drag'); ghost.style.transform = `translate(${sx}px, ${sy}px)`;
-          t.sl.append(ghost); void ghost.offsetWidth; ghost.classList.remove('drag'); ghost.classList.add('on');
-          try { await t.demo(t.sl, run); await wait(600, run); ghost.classList.remove('on'); } catch { /* 다른 장으로 넘어가 중단 */ }
-        }, 5000);
+        rearm();
       }, 1200);
     });
     t.sl.addEventListener('leave', () => { armed = false; stop(); });
