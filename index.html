@@ -1,6 +1,644 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>행정 구조대</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="progress"></div><main class="deck">
-<section class="slide center" data-min="1"><h1>행정 구조대</h1><p class="sub">준비 중</p></section>
-</main><script src="app.js"></script></body></html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행정 구조대 · 캡스톤 발표</title>
+<meta property="og:title" content="행정 구조대 — 매달 5일을 1일로">
+<meta property="og:description" content="사업 참여자 인건비 정산을 한 화면에서. YC 캡스톤디자인 5팀">
+<meta property="og:image" content="assets/social-preview.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* 슬라이드 전용 */
+  .shot { border-radius: 20px; border: 1px solid var(--grey-100); box-shadow: 0 20px 60px rgba(0,27,55,.10); width: 100%; display: block; }
+  .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 72px; align-items: center; }
+  .split .sub { font-size: 26px; }
+  .check { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 18px; font-size: 26px; color: var(--grey-700); }
+  .check li::before { content: "✓"; color: var(--blue); font-weight: 700; margin-right: 14px; }
+  .timeline { display: flex; margin-top: 64px; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; background: var(--grey-100); }
+  .timeline > div { flex: 1; position: relative; padding-top: 48px; font-size: 26px; font-weight: 700; }
+  .timeline > div::before { content: ""; position: absolute; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); }
+  .timeline > div.hot::before { background: var(--red); }
+  .timeline small { display: block; font-weight: 400; margin-top: 6px; }
+  /* 오류 찾기 게임 */
+  table.sheet { width: 100%; border-collapse: collapse; font-size: 23px; margin-top: 32px; font-variant-numeric: tabular-nums; }
+  .sheet th { text-align: left; color: var(--grey-500); font-weight: 500; padding: 12px 16px; border-bottom: 2px solid var(--grey-100); }
+  .sheet td { padding: 12px 16px; border-bottom: 1px solid var(--grey-100); transition: background .4s; position: relative; }
+  .sheet td.err { background: #ffeeee; color: var(--red); font-weight: 700; }
+  .sheet .tag { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 15px; background: var(--red); color: #fff; border-radius: 999px; padding: 3px 10px; font-weight: 700; opacity: 0; transition: opacity .4s; }
+  .sheet td.err .tag { opacity: 1; }
+  .game-bar { display: flex; gap: 16px; align-items: center; margin-top: 28px; }
+  .clock { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 120px; }
+  /* 계산기 */
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; align-items: center; }
+  .calc label { display: block; font-size: 24px; color: var(--grey-700); margin-top: 32px; }
+  .calc label b { color: var(--grey-900); font-size: 32px; margin-left: 10px; }
+  .result { background: var(--blue); color: #fff; border-radius: 32px; padding: 56px; }
+  .result .num { font-size: 120px; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .result p { font-size: 24px; color: #cfe3ff; margin-top: 12px; line-height: 1.6; }
+  .stack { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 20px; }
+  .stack span { background: var(--grey-100); border-radius: 12px; padding: 12px 20px; font-size: 22px; font-weight: 700; color: var(--grey-700); }
+  .team .card { padding: 32px; }
+  .team b { font-size: 30px; display: block; }
+  .team p { font-size: 20px; }
+  .qr { width: 200px; height: 200px; background: #fff; padding: 14px; border-radius: 20px; }
+  video { width: 100%; max-height: 640px; border-radius: 24px; background: #000; }
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<main class="deck">
+
+<!-- 1. 표지 -->
+<section class="slide" data-min="0.5" data-title="표지" id="cover"
+  data-notes="안녕하세요, 캡스톤디자인 5팀입니다. 저희는 공공일자리 사업 인건비 정산을 돕는 '행정 구조대'를 만들었습니다. 오른쪽 아래 QR로 이 발표자료를 휴대폰에서 같이 보셔도 됩니다.">
+  <div class="split" style="grid-template-columns:1fr 640px">
+    <div><p class="pill">YC 캡스톤디자인 5팀</p>
+    <h1 class="cover-title" style="margin-top:32px"><span class="w">행정</span> <span class="w">구조대</span></h1>
+    <p class="sub cover-sub">60개 부서의 엑셀,<br>한 화면에서 정산합니다</p></div>
+    <div class="papers" data-papers id="cover-papers"></div>
+  </div>
+  <img class="qr" src="assets/qr-deck.svg" alt="발표자료 QR" style="position:absolute;right:80px;bottom:80px;width:150px;height:150px">
+</section>
+
+<!-- 2. 후킹 -->
+<section class="slide center" data-min="1" data-title="매달 5일" id="days"
+  data-notes="질문 하나 드리겠습니다. 담당자 한 명이 한 달에 며칠을 인건비 정산에 쓸까요? (잠깐 멈춤) 약 5일입니다. 인건비 4일, 4대보험 1일. 한 달 근무일 20칸 중 5칸, 4분의 1이 엑셀 붙잡고 맞추는 데 갑니다. (→) 저희 목표는 이걸 1일로 줄이는 겁니다. 아직 목표치라는 점은 분명히 말씀드립니다.">
+  <p class="eyebrow">담당자 한 명이 매달 정산에 쓰는 시간</p>
+  <div class="big-num" id="days-num" style="font-size:180px"><span data-count="5">5</span><span class="unit">일</span></div>
+  <div class="cal" id="cal"></div>
+  <p class="sub step">인건비 4일 + 4대보험 1일 — <b>한 달 근무일(20일)의 1/4</b></p>
+  <p class="sub step blue" style="margin-top:8px"><b>행정 구조대 목표: 월 1일 이내</b></p>
+  <p class="cap" style="margin-top:20px">출처: 요구사항 정의서 NFR-03 · 1일은 목표치(현장 실측 전)</p>
+</section>
+
+<!-- 3. 문제 -->
+<section class="slide" data-min="1" data-title="왜 오래 걸리나"
+  data-notes="왜 이렇게 오래 걸릴까요. 첫째, 60개 부서가 서식을 제각각 냅니다. 둘째, 수천 명이 섞인 4대보험 고지서에서 우리 참여자만 골라내야 합니다. 셋째, 마감이 24일 요청부터 1일 지급까지 딱 일주일. 이 일주일에 70명이 동시에 몰립니다.">
+  <p class="eyebrow">문제</p>
+  <h2>정산이 오래 걸리는 이유는<br>사람이 아니라 <span class="blue">구조</span>에 있습니다</h2>
+  <div class="rain" id="rain" aria-hidden="true" title="60개 부서 · 제각각 서식"></div>
+  <div class="grid g3">
+    <div class="card step"><img class="icon3d" src="assets/icons/file_folder.png" alt=""><div class="num">60<small>개 부서</small></div><p>제각각 다른 엑셀 서식을 손으로 취합</p></div>
+    <div class="card step"><img class="icon3d" src="assets/icons/receipt.png" alt=""><div class="num">수천<small> 명</small></div><p>섞인 4대보험 고지서에서 참여자만 골라내기</p></div>
+    <div class="card step"><img class="icon3d" src="assets/icons/alarm_clock.png" alt=""><div class="num">7<small>일</small></div><p>요청부터 지급까지, 마감 주간 동시 접속 70명</p></div>
+  </div>
+  <div class="timeline step">
+    <div>24일<small>자료 요청</small></div><div>29일<small>제출 마감</small></div><div class="hot">30일<small>독촉</small></div><div class="hot">1일<small>급여 지급</small></div>
+  </div>
+</section>
+
+<!-- 4. 체험: 오류 찾기 -->
+<section class="slide" data-min="1" data-title="오류 찾기 체험" id="game"
+  data-notes="직접 해보시죠. 이 표에 오류가 5개 숨어 있습니다. 10초 드립니다. (시작 버튼) ... 몇 개 찾으셨나요? 담당자는 이걸 60개 부서, 수백 줄에서 매달 합니다. 이제 행정 구조대로 검사해 보겠습니다. (검사 버튼) 주민번호 오타, 하루 13시간 근무, 중복 제출, 명단에 없는 사람, 엑셀 금액 계산 오류까지 바로 찾습니다.">
+  <p class="eyebrow">직접 찾아보세요</p>
+  <h2 style="font-size:52px">이 표에 오류가 <span class="red">5개</span> 있습니다. 10초 드릴게요.</h2>
+  <table class="sheet">
+    <thead><tr><th>성명</th><th>주민번호</th><th>근무일</th><th>일 근무</th><th>시급</th><th>지급액</th></tr></thead>
+    <tbody>
+      <tr><td>김민준</td><td>980312-1******</td><td>20일</td><td>8시간</td><td>10,030</td><td>1,604,800</td></tr>
+      <tr><td>이서연</td><td data-rule="주민번호">981332-2******</td><td>20일</td><td>8시간</td><td>10,030</td><td>1,604,800</td></tr>
+      <tr><td>박지호</td><td>010517-3******</td><td>18일</td><td data-rule="일 근무시간">13시간</td><td>10,030</td><td>2,347,020</td></tr>
+      <tr><td>최예린</td><td>950821-2******</td><td>20일</td><td>8시간</td><td>10,030</td><td>1,604,800</td></tr>
+      <tr><td data-rule="중복">김민준</td><td>980312-1******</td><td>20일</td><td>8시간</td><td>10,030</td><td>1,604,800</td></tr>
+      <tr><td data-rule="명단 대조">한지민</td><td>990104-2******</td><td>15일</td><td>8시간</td><td>10,030</td><td>1,203,600</td></tr>
+      <tr><td>강도윤</td><td>970630-1******</td><td>20일</td><td>8시간</td><td>10,030</td><td data-rule="인건비 차이">1,640,800</td></tr>
+    </tbody>
+  </table>
+  <div class="game-bar">
+    <button class="btn ghost" id="g-start">10초 시작</button>
+    <span class="clock" id="g-clock">10.0</span>
+    <button class="btn" id="g-check">행정 구조대로 검사</button>
+    <span class="cap" id="g-msg"></span>
+  </div>
+</section>
+
+<!-- 5. 해결 -->
+<section class="slide" data-min="1" data-title="해결: 한 흐름" id="solve"
+  data-notes="(→ 누르면 흩어진 종이가 하나로 모입니다) 그래서 저희는 60개 부서의 제각각 자료를 한 흐름으로 묶었습니다. 부서가 제출하면 같은 규칙으로 검증하고, 인건비를 계산하고, 4대보험을 귀속하고, 기관 제출 양식까지 출력합니다. 기능 16개, 비기능 요구사항 18개를 모두 이 흐름 위에 올렸습니다.">
+  <div class="split" style="grid-template-columns:1fr 640px">
+    <div>
+      <p class="eyebrow">해결</p>
+      <h2>흩어진 자료를,<br><span class="blue">한 흐름</span>으로</h2>
+      <div class="flow" style="flex-direction:column;gap:12px;margin-top:40px">
+        <div class="step on" style="text-align:left;padding:18px 28px">① 제출 <small style="display:inline;margin-left:12px">부서 포털 · 전자출석</small></div>
+        <div class="step on" style="text-align:left;padding:18px 28px">② 검증 <small style="display:inline;margin-left:12px">규칙 11종</small></div>
+        <div class="step on" style="text-align:left;padding:18px 28px">③ 인건비 <small style="display:inline;margin-left:12px">근거까지 계산</small></div>
+        <div class="step on" style="text-align:left;padding:18px 28px">④ 4대보험 <small style="display:inline;margin-left:12px">고지서 자동 귀속</small></div>
+        <div class="step on" style="text-align:left;padding:18px 28px">⑤ 지급 <small style="display:inline;margin-left:12px">제출 양식 5종</small></div>
+      </div>
+      <p class="cap" style="margin-top:24px">기능 16개 · 비기능 요구사항 18개 · 화면 15개</p>
+    </div>
+    <div class="papers" data-papers data-order-at="1"></div>
+  </div>
+</section>
+
+<!-- 6. 소개 영상 -->
+<section class="slide center" data-min="1" data-title="소개 영상" id="video-slide"
+  data-notes="1분짜리 소개 영상으로 전체 흐름을 먼저 보여드리겠습니다. (영상 재생, 약 63초. 시간이 부족하면 B키로 넘기지 말고 → 로 바로 다음 장)">
+  <video id="intro" src="assets/intro.mp4" preload="metadata" playsinline controls></video>
+</section>
+
+<!-- 6-2. 웹 둘러보기 (실제 화면 캡처로 시연) -->
+<section class="slide center" data-min="1.5" data-title="웹 둘러보기" id="tour-slide" style="padding:44px 140px"
+  data-notes="[로그인] 실제 배포된 화면으로 하루 업무를 따라가 보겠습니다. 담당자 계정으로 로그인합니다. / [→ 대시보드] 로그인하면 월 마감 5단계가 먼저 보입니다. 지금은 3번 인건비 계산이 빨간색, 원천 자료가 바뀌어 재계산이 필요하다는 이유까지 나옵니다. / [→ 브리핑] 아래 오늘의 브리핑은 할 일을 문장으로 정리하고, 문장마다 근거를 펼쳐 볼 수 있습니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 '검산 일치' 배지가 보입니다. / [→ 부서 포털] 부서는 포털에서 제출하고, 계좌가 바뀐 참여자는 확인 전까지 지급 확정이 막힙니다. / [→ 자리 비움] 5분 자리를 비우면 개인정보 화면을 자동으로 가립니다.">
+  <div class="browser">
+    <div class="b-bar"><i></i><i></i><i></i><div class="b-url"><svg class="line-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--grey-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>&nbsp;haengjeong-rescue-web.vercel.app<span id="t-path">/login</span></div></div>
+    <div class="b-screen" id="tour">
+      <div class="b-view" id="t-view">
+        <img class="scene" src="assets/live/login.jpg" alt="로그인 화면" style="object-position:70% 0">
+        <img class="scene" src="assets/dashboard.jpg" alt="현황 대시보드">
+        <img class="scene" src="assets/payroll-breakdown.jpg" alt="개인별 계산 근거">
+        <img class="scene" src="assets/portal.jpg" alt="부서 제출 포털">
+        <img class="scene" src="assets/privacy.jpg" alt="자리 비움 화면 가림">
+        <div class="t-type" id="t-id"></div><div class="t-type" id="t-pw"></div>
+      </div>
+      <div class="t-bubble" id="t-bubble"></div>
+      <svg class="t-cursor" id="t-cursor" width="34" height="34" viewBox="0 0 24 24"><path d="M4 2l16 9-7 1.6L9.8 20z" fill="#191f28" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+  <div hidden><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i></div>
+</section>
+
+<!-- 7. 차별점1: 브리핑 + 에이전트 -->
+<section class="slide" data-min="1" data-title="오늘의 브리핑"
+  data-notes="첫 번째 차별점, 아침에 열면 '오늘 뭘 해야 하는지'부터 알려줍니다. 월 마감 5단계 중 어디가 막혔는지, 이유와 함께 빨간색으로 보입니다. 오늘의 브리핑은 문장마다 출처와 사용한 수치, 판단 규칙을 펼쳐 볼 수 있습니다. 에이전트는 30초마다 수치를 다시 확인하고, 달라진 결과는 '확인 필요'로 넘깁니다. 중요한 점: 외부 언어모델을 부르지 않습니다. 급여 데이터가 밖으로 나가지 않습니다.">
+  <div class="split">
+    <div>
+      <p class="eyebrow">차별점 ①</p>
+      <h2 style="font-size:56px">열자마자<br>오늘 할 일부터</h2>
+      <ul class="check">
+        <li class="step">막힌 단계와 이유를 한눈에</li>
+        <li class="step">브리핑 문장마다 <b>출처·수치·규칙</b> 공개</li>
+        <li class="step">에이전트가 <b>30초마다</b> 재확인</li>
+        <li class="step">외부 AI 호출 <b>0건</b> — 데이터는 안에서만</li>
+      </ul>
+    </div>
+    <div class="shot-wrap">
+      <img class="shot" src="assets/dashboard.jpg" alt="현황 대시보드 화면">
+      <div class="feed" id="feed"><div class="feed-h"><b>에이전트 활동</b><span class="live">● 감시 중</span></div><ul></ul><small>예시 로그 · 실제 화면 문구 기반</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. 차별점2: 계산 근거 -->
+<section class="slide tint" data-min="1" data-title="계산 근거"
+  data-notes="두 번째, 금액을 믿을 수 있게 만들었습니다. 개인별 급여를 누르면 기본급, 유급휴가, 주휴, 공제, 실지급 순서로 금액이 쌓이는 과정이 보입니다. 화면에서 다시 계산해 서버 금액과 같으면 '검산 일치'가 뜨고, 적용된 규칙 버전까지 남습니다. 금액은 소수 오차 없는 Decimal로만 계산합니다. 목표는 수기 정산과 1원 단위 일치입니다.">
+  <div class="split">
+    <div>
+      <p class="eyebrow">차별점 ②</p>
+      <h2 style="font-size:56px">숫자에<br><span class="blue">근거</span>를 붙였습니다</h2>
+      <div class="pay" id="pay">
+        <label>월 근무시간을 움직여 보세요 <b id="p-h-v">152시간</b><input type="range" id="p-h" min="40" max="209" value="152"></label>
+        <div class="bar"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+        <div class="rows">
+          <div>기본급<b id="p-base">0</b></div><div>주휴수당<b id="p-hol">0</b></div>
+          <div>공제<b id="p-ded" class="red">0</b></div><div>실지급<b id="p-net" class="blue">0</b></div>
+        </div>
+        <div class="foot"><small style="font-size:15px">시급 10,030원 · 단순화 예시<br>(주휴 = 주 15시간 이상이면 근무시간의 1/5, 공제 = 9.4% 가정)</small><span class="ok-badge" id="p-ok">검산 일치 ✓</span></div>
+      </div>
+    </div>
+    <img class="shot" src="assets/payroll-breakdown.jpg" alt="계산 근거 보기 화면">
+  </div>
+</section>
+
+<!-- 9. 차별점3: 사람이 확정 -->
+<section class="slide dark center" data-min="0.5" data-title="사람이 확정"
+  data-notes="세 번째, 그리고 가장 중요하게 생각한 원칙입니다. 시스템은 확정하지 않습니다. OCR이 애매하게 읽었거나, 보험 매칭이 불확실하거나, 계좌가 바뀌었으면 '확인 필요'로 남기고 담당자가 확정합니다. 모든 값은 원본 파일의 시트·행까지 추적되고, 누가 언제 무엇을 왜 바꿨는지 지울 수 없는 감사 로그로 남습니다. 돈을 다루는 행정에서 자동화보다 중요한 건 책임 소재라고 봤습니다.">
+  <p class="eyebrow">차별점 ③</p>
+  <h2>시스템은 찾고,<br><span class="blue">확정은 사람이</span> 합니다</h2>
+  <div class="grid g3" style="width:100%;text-align:left">
+    <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><h3>확인 필요</h3><p style="color:#b0b8c1">OCR 미판독·보험 매칭·계좌 변경은 자동 확정 금지</p></div>
+    <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h3>원본 추적</h3><p style="color:#b0b8c1">오류를 누르면 원본 파일·시트·행으로 이동</p></div>
+    <div class="card step" style="background:#2a2f38"><svg class="line-ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#90c2ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2h6v4H9zM9 11h6M9 15h4"/></svg><h3>감사 로그</h3><p style="color:#b0b8c1">누가·언제·전후 값·사유, 수정·삭제 불가</p></div>
+  </div>
+</section>
+
+<!-- 10. 모바일 전자출결 둘러보기 -->
+<section class="slide" data-min="1" data-title="모바일 전자출결" id="mtour-slide"
+  data-notes="[로그인] 현장은 휴대폰입니다. 부서 담당자가 전자출결 앱에 로그인합니다. / [→ 일별 출결] 오늘 출근한 참여자를 버튼 한 번으로 기록합니다. 출근·조퇴·연차·결근. / [→ 월 출석부] 한 달 출석부가 자동으로 만들어지고, 칸을 누르면 그날 출결을 고칠 수 있습니다. / [→ 서명] 월말엔 참여자가 휴대폰으로 출석 확인서에 서명합니다. 금액이 바뀌면 다시 서명을 받습니다. / [→ 반영] 이렇게 입력된 출결은 엑셀과 똑같은 검증 규칙 11종을 거쳐 본 시스템에 들어갑니다. 주소는 화면 아래에 있습니다.">
+  <div class="split" style="grid-template-columns:1fr 420px;gap:96px">
+    <div>
+      <p class="eyebrow">현장에서는 휴대폰으로</p>
+      <h2 style="font-size:56px">출결부터 서명까지,<br><span class="blue">손안에서</span></h2>
+      <ol class="m-steps" id="m-steps">
+        <li>로그인</li><li>일별 출결 한 번에 기록</li><li>월 출석부 자동 생성</li><li>참여자 확인서 서명</li><li>같은 검증 규칙으로 본 시스템 반영</li>
+      </ol>
+      <div class="m-sync" id="m-sync"><svg class="line-ico" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>행정 구조대 본 시스템</b><br><span>엑셀·포털과 같은 검증 규칙 11종</span></div></div>
+      <p class="cap" style="margin-top:28px">jinju-attendance.vercel.app · 모바일 웹앱(PWA)</p>
+    </div>
+    <div class="phone">
+      <div class="p-screen" id="mtour">
+        <div class="p-strip" id="m-strip">
+          <img src="assets/live/m-login.jpg" alt="전자출결 로그인"><img src="assets/live/m-today.jpg" alt="일별 출결">
+          <img src="assets/live/m-month.jpg" alt="월 출석부"><img src="assets/live/m-sign.jpg" alt="확인서 서명">
+        </div>
+        <div class="p-island"></div>
+      </div>
+      <div class="t-bubble m-bubble" id="m-bubble"></div>
+    </div>
+  </div>
+  <div hidden><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i></div>
+</section>
+
+<!-- 11. 보안 -->
+<section class="slide" data-min="1" data-title="개인정보 보호"
+  data-notes="주민번호와 계좌를 다루니까 보안은 기본입니다. 주민번호·계좌는 AES-256으로 암호화하고 화면에선 가립니다. 로그인 5회 실패 시 잠금, 30분 무활동 시 로그아웃, 5분 자리 비우면 화면을 가립니다. 역할 5개로 권한을 나눴고, OCR도 서버 안에서만 처리합니다. 보유기간 5년이 지난 자료는 매월 자동 파기됩니다.">
+  <p class="eyebrow">신뢰</p>
+  <h2>주민번호와 급여를 다루니까,<br>보안은 <span class="blue">기본값</span>입니다</h2>
+  <div class="grid g4" style="margin-top:40px">
+    <div class="card step"><div class="num" style="font-size:44px">AES-256</div><p>주민번호·계좌 암호화, 화면 마스킹</p></div>
+    <div class="card step"><div class="num"><span data-count="5">5</span><small>회</small></div><p>로그인 실패 시 잠금 · 30분 자동 로그아웃</p></div>
+    <div class="card step"><div class="num"><span data-count="5">5</span><small>개 역할</small></div><p>서버 단 권한 검사, 범위 밖 접근 차단</p></div>
+    <div class="card step"><div class="num">0<small>건</small></div><p>외부 전송 — OCR도 내부망에서만</p></div>
+  </div>
+  <div class="mask-demo step">
+    <div class="roles"><button class="role on" data-role="dept">부서 담당자</button><button class="role" data-role="pay">인건비 담당자</button></div>
+    <button class="rrn" id="rrn"><svg class="line-ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--grey-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>홍길동 · <span id="rrn-v">980312-1******</span></button>
+    <span class="cap" id="rrn-msg">역할을 고르고 주민번호를 눌러 보세요 (역할별 권한 예시)</span>
+  </div>
+</section>
+
+<!-- 12. 검증된 수치 -->
+<section class="slide tint" data-min="1" data-title="숫자로 검증"
+  data-notes="말로만 하지 않았습니다. 부서 100개, 참여자 2,000명 데이터를 만들어 마감일처럼 70명이 동시에 60초 동안 쓰는 부하 테스트를 했고, 오류 0건이었습니다. 응답 중앙값은 0.5초 안쪽입니다. 1,000줄짜리 엑셀 검증은 최대 2.12초, 기준 30초보다 14배 빠릅니다. 백엔드 테스트는 515개입니다.">
+  <p class="eyebrow">검증</p>
+  <h2>마감 날을 <span class="blue">미리</span> 겪어봤습니다</h2>
+  <div class="grid g4" style="margin-top:36px">
+    <div class="card white step"><div class="num blue"><span data-count="70">70</span><small>명</small></div><p>동시 접속 60초 부하 테스트</p></div>
+    <div class="card white step"><div class="num green"><span data-count="0">0</span><small>건</small></div><p>오류 (부서 100·참여자 2,000)</p></div>
+    <div class="card white step"><div class="num"><span data-count="2.12" data-dec="2">2.12</span><small>초</small></div><p>엑셀 1,000행 검증 (기준 30초의 1/14)</p></div>
+    <div class="card white step"><div class="num"><span data-count="515">515</span><small>개</small></div><p>백엔드 자동 테스트</p></div>
+  </div>
+  <canvas id="load" width="1320" height="200" aria-label="부하 테스트 시뮬레이션"></canvas>
+  <p class="cap step" style="margin-top:20px">출처: Back/docs/PERFORMANCE.md · API 4프로세스 기준 응답 중앙값 0.41~0.48초</p>
+</section>
+
+<!-- 13. 효과 계산기 -->
+<section class="slide" data-min="1" data-title="효과 계산기"
+  data-notes="그래서 얼마나 아낄 수 있을까요. 지금 5일 걸리는 일을 목표인 1일로 줄이면, 담당자 1명당 1년에 48일, 근무일로 두 달 이상입니다. (슬라이더를 움직이며) 담당자가 3명인 기관이면 144일입니다. 아직 현장 실측 전이라 '목표 기준'이라는 점은 분명히 말씀드립니다.">
+  <p class="eyebrow">기대 효과 · 목표 기준</p>
+  <h2 style="font-size:56px">우리 기관이라면 얼마나 아낄까?</h2>
+  <div class="calc">
+    <div>
+      <label>현재 월 정산 소요 <b id="c-now-v">5일</b><input type="range" id="c-now" min="2" max="10" value="5"></label>
+      <label>목표 소요 <b id="c-goal-v">1일</b><input type="range" id="c-goal" min="1" max="3" value="1"></label>
+      <label>정산 담당자 수 <b id="c-staff-v">1명</b><input type="range" id="c-staff" min="1" max="10" value="1"></label>
+    </div>
+    <div class="result">
+      <div style="font-size:26px;opacity:.85">1년에 돌려받는 시간</div>
+      <div class="num" id="c-out">48일</div>
+      <p id="c-desc">= 384시간 · 근무일로 약 2.2개월</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14. 기술 -->
+<section class="slide" data-min="0.5" data-title="기술 스택"
+  data-notes="기술은 간단히만. 백엔드는 FastAPI와 PostgreSQL, 대량 검증·OCR·마감 독촉은 Celery와 Redis로 비동기 처리합니다. OCR은 PaddleOCR 한국어 모델을 서버 안에서 돌립니다. 프론트는 React 19입니다.">
+  <p class="eyebrow">기술</p>
+  <h2 style="font-size:56px">행정망 안에서 돌아가도록</h2>
+  <div class="grid g3">
+    <div class="card"><h3>화면</h3><div class="stack"><span>React 19</span><span>Vite 8</span><span>PWA 전자출석</span><span>KRDS</span></div></div>
+    <div class="card"><h3>서버</h3><div class="stack"><span>FastAPI</span><span>PostgreSQL 16</span><span>Celery · Redis</span><span>Decimal 계산</span></div></div>
+    <div class="card"><h3>문서·OCR</h3><div class="stack"><span>PaddleOCR</span><span>OpenCV</span><span>openpyxl</span><span>hwpx 출력</span></div></div>
+  </div>
+  <p class="sub" style="font-size:24px">Back 저장소 PR <b>86개</b> · 이슈 <b>50개</b> · 앱 코드 약 1.5만 줄 + 테스트 1.2만 줄</p>
+</section>
+
+<!-- 15. 팀 -->
+<section class="slide tint" data-min="0.5" data-title="팀"
+  data-notes="함께한 7명입니다. (간단히 소개)">
+  <p class="eyebrow">팀</p>
+  <h2 style="font-size:56px">캡스톤디자인 5팀</h2>
+  <div class="grid g4 team">
+    <div class="card white"><span class="pill">PM</span><b style="margin-top:14px">이규빈</b><p>총괄 · 일정 · 요구사항</p></div>
+    <div class="card white"><span class="pill">UI/UX</span><b style="margin-top:14px">박희동</b><p>출석·급여 데이터 그리드</p></div>
+    <div class="card white"><span class="pill">Frontend</span><b style="margin-top:14px">황규빈</b><p>대시보드 · 재계산 화면</p></div>
+    <div class="card white"><span class="pill">Frontend</span><b style="margin-top:14px">제성준</b><p>엑셀 업로드 · 매핑 마법사</p></div>
+    <div class="card white"><span class="pill">Backend</span><b style="margin-top:14px">김정운</b><p>도메인 설계 · REST API</p></div>
+    <div class="card white"><span class="pill">Backend</span><b style="margin-top:14px">김준승</b><p>검증 룰 엔진 · 정합성</p></div>
+    <div class="card white"><span class="pill">Docs</span><b style="margin-top:14px">황원경</b><p>기술 명세 · 아키텍처 · API 문서</p></div>
+  </div>
+</section>
+
+<!-- 16. 마무리 -->
+<section class="slide dark center" data-min="0.5" data-title="마무리" id="end"
+  data-notes="정리하겠습니다. 행정 구조대는 담당자의 한 달 중 5일을 1일로 줄이는 것을 목표로, 근거를 보여주고 확정은 사람이 하는 정산 시스템입니다. QR로 데모를 직접 열어보실 수 있습니다. 감사합니다. 질문 받겠습니다.">
+  <h1 style="font-size:88px">매달 <span class="muted">5일</span>을,<br><span class="blue">1일</span>로.</h1>
+  <p class="sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
+  <div style="display:flex;gap:48px;margin-top:56px;align-items:center">
+    <img class="qr" src="assets/qr-demo.svg" alt="데모 QR">
+    <div style="text-align:left"><div style="font-size:28px;font-weight:700">데모 바로 열기</div><div class="cap" style="margin-top:8px">haengjeong-rescue-web.vercel.app</div><div style="font-size:40px;font-weight:700;margin-top:32px">감사합니다 · Q&amp;A</div></div>
+  </div>
+  <p class="cap" style="position:absolute;bottom:32px;font-size:14px">3D icons: Microsoft Fluent Emoji (MIT)</p>
+</section>
+
+</main>
+<div class="hint">→ 다음 · P 발표자 창 · O 전체 보기 · F 전체 화면</div>
+<script src="app.js"></script>
+<script>
+  // 3D 종이 더미: 시드 고정 난수로 매번 같은 배치
+  let seed = 7; const rnd = (a, b) => a + (b - a) * ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  document.querySelectorAll('[data-papers]').forEach((box) => {
+    const world = document.createElement('div'); world.className = 'world';
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('div');
+      p.className = 'sheet3d' + (i % 4 === 1 ? ' bad' : '');
+      const v = { i, x: rnd(-230, 230) + 'px', y: rnd(-240, 240) + 'px', z: rnd(-200, 260) + 'px', rx: rnd(-50, 50) + 'deg', ry: rnd(-50, 50) + 'deg', rz: rnd(-40, 40) + 'deg' };
+      for (const k in v) p.style.setProperty('--' + k, v[k]);
+      const ang = i * 2.4; // 황금각으로 사방에 고르게
+      p.style.setProperty('--fx', Math.cos(ang) * 1500 + 'px'); p.style.setProperty('--fy', Math.sin(ang) * 1100 + 'px');
+      if (i % 3 === 0) p.style.setProperty('--head', ['#e8f3ff', '#fff3e0', '#e5f8ef'][i % 9 / 3]);
+      world.append(p);
+    }
+    const badge = document.createElement('div'); badge.className = 'badge'; badge.textContent = '✓';
+    world.append(badge); box.append(world);
+    const at = box.dataset.orderAt;
+    if (at) box.closest('.slide').addEventListener('enter', (e) => box.classList.toggle('ordered', e.detail.step >= +at));
+  });
+
+  const byId = (id) => document.getElementById(id);
+  const slideOf = (id) => byId(id).closest('.slide');
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const won = (n) => Math.round(n).toLocaleString('ko-KR');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 표지 인트로(로드 직후 1회) + 2장으로 넘어갈 때 흩어짐
+  const cover = byId('cover-papers');
+  if (!reduced && !isPresenter) {
+    cover.classList.add('intro');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      cover.classList.replace('intro', 'landing');
+      setTimeout(() => cover.classList.remove('landing'), 2600);
+    }));
+  }
+  byId('cover').addEventListener('leave', () => { cover.classList.remove('intro', 'landing'); cover.classList.add('exit'); });
+  byId('cover').addEventListener('enter', () => cover.classList.remove('exit'));
+
+  // 표지 3D 종이: 커서 위치에 따라 기울기
+  addEventListener('pointermove', (e) => {
+    document.documentElement.style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3));
+    document.documentElement.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
+  });
+
+  // 2장: 근무일 20칸 중 5칸 → 목표 1칸
+  const cal = byId('cal');
+  cal.innerHTML = Array.from({ length: 20 }, (_, i) => `<i style="--i:${Math.min(i, 4)}"></i>`).join('');
+  slideOf('cal').addEventListener('enter', (e) => {
+    if (e.detail.entered) restart(cal, 'go');
+    const goal = e.detail.step >= 2;
+    cal.classList.toggle('goal', goal);
+    byId('days-num').classList.toggle('goal', goal);
+    byId('days-num').querySelector('[data-count]').dataset.count = goal ? 1 : 5;
+  });
+  slideOf('cal').addEventListener('leave', () => cal.classList.remove('go', 'goal'));
+
+  // 3장: 60개 부서 파일이 제각각 쏟아짐
+  const rain = byId('rain'), colors = ['#1d6f42', '#3182f6', '#ff9f40', '#8b95a1', '#f04452', '#03b26c', '#90c2ff', '#ffc342'];
+  for (let i = 0; i < 60; i++) rain.insertAdjacentHTML('beforeend', `<i style="--i:${i};--c:${colors[(i * 7) % 8]};--r:${Math.round(rnd(-28, 28))}deg"></i>`);
+  slideOf('rain').addEventListener('enter', (e) => e.detail.entered && restart(rain, 'go'));
+  slideOf('rain').addEventListener('leave', () => rain.classList.remove('go'));
+
+  // 7장: 에이전트 활동 피드 (실제 대시보드 문구 기반 예시)
+  const feed = byId('feed').querySelector('ul'), tagColor = { 검증: ['#e8f3ff', '#3182f6'], 취합: ['#fff3e0', '#e67700'], 정산: ['#e5f8ef', '#03b26c'], 인건비: ['#ffeeee', '#f04452'], '4대보험': ['#f2f4f6', '#4e5968'] };
+  const logs = [['검증', '검증 오류 0건 재확인'], ['취합', '부서 제출 2건 상태 확인'], ['인건비', '원천 자료 변경 2건 → 확인 필요'], ['4대보험', '귀속 확인 필요 3건'], ['정산', '계좌 변경 미확인 0명']];
+  let feedTimer, feedN = 0;
+  const pushLog = () => {
+    const [tag, text] = logs[feedN++ % logs.length], [bg, fg] = tagColor[tag];
+    const li = document.createElement('li');
+    li.innerHTML = `<b style="background:${bg};color:${fg}">${tag}</b><span></span><time>${new Date().toLocaleTimeString('ko-KR', { hour12: false })}</time>`;
+    li.querySelector('span').textContent = text;
+    feed.prepend(li);
+    if (!reduced) feed.animate([{ transform: 'translateY(-44px)' }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,1,.36,1)' });
+    while (feed.children.length > 4) feed.lastChild.remove();
+  };
+  slideOf('feed').addEventListener('enter', (e) => { if (e.detail.entered) { feed.innerHTML = ''; feedN = 0; pushLog(); pushLog(); feedTimer = setInterval(pushLog, 2500); } });
+  slideOf('feed').addEventListener('leave', () => clearInterval(feedTimer));
+
+  // 8장: 급여 계산 (단순화 예시: 주휴 = 주 15시간 이상이면 근무시간의 1/5, 공제 9.4%)
+  const WAGE = 10030;
+  const payOf = (h) => {
+    const base = h * WAGE, hol = h / 4.345 >= 15 ? Math.round(h / 5) * WAGE : 0, gross = base + hol;
+    const ded = Math.round((gross * 0.094) / 10) * 10;
+    return { base, hol, ded, net: gross - ded };
+  };
+  console.assert(payOf(152).base === 1524560 && payOf(40).hol === 0 && payOf(152).net === payOf(152).base + payOf(152).hol - payOf(152).ded, 'payOf self-check');
+  const MAX = (() => { const m = payOf(209); return m.base + m.hol; })(), shown = { base: 0, hol: 0, ded: 0, net: 0 };
+  let payTimer;
+  const tween = (key, to) => {
+    const from = shown[key], t0 = performance.now(), el = byId('p-' + key);
+    shown[key] = to;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / 500); el.textContent = (key === 'ded' ? '−' : '') + won(from + (to - from) * (1 - (1 - p) ** 3)); if (p < 1 && shown[key] === to) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const pay = () => {
+    const h = +byId('p-h').value, r = payOf(h), pct = (v) => (v / MAX) * 100 + '%';
+    byId('p-h-v').textContent = h + '시간';
+    const bar = byId('pay').querySelector('.bar').children;
+    const seg = (el, from, len) => (el.style.transform = `translateX(${pct(from)}) scaleX(${len / MAX})`);
+    seg(bar[0], 0, r.base); seg(bar[1], r.base, r.hol); seg(bar[2], r.net, r.ded);
+    for (const k in shown) tween(k, r[k]);
+    byId('p-ok').classList.remove('pop');
+    clearTimeout(payTimer);
+    payTimer = setTimeout(() => restart(byId('p-ok'), 'pop'), 650); // 화면 재계산 = 서버 금액 확인 연출
+  };
+  byId('p-h').addEventListener('input', pay);
+  slideOf('pay').addEventListener('leave', () => clearTimeout(payTimer));
+  slideOf('pay').addEventListener('enter', (e) => { if (e.detail.entered) { byId('p-h').value = 152; for (const k in shown) shown[k] = 0; pay(); } });
+
+  // 11장: 역할별 주민번호 열람 (예시)
+  let role = 'dept', maskTimer;
+  const rrn = byId('rrn'), rrnMsg = byId('rrn-msg'), MASKED = '980312-1******';
+  const mask = () => { rrn.classList.remove('open'); byId('rrn-v').textContent = MASKED; };
+  document.querySelectorAll('.role').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.role').forEach((x) => x.classList.toggle('on', x === b));
+    role = b.dataset.role; mask(); rrnMsg.className = 'cap'; rrnMsg.textContent = '주민번호를 눌러 보세요';
+  }));
+  rrn.addEventListener('click', () => {
+    clearTimeout(maskTimer);
+    if (role === 'dept') { restart(rrn, 'shake'); rrnMsg.className = 'bad'; rrnMsg.textContent = '권한 없음 — 이 역할은 원문을 볼 수 없습니다'; return; }
+    rrn.classList.add('open'); byId('rrn-v').textContent = '980312-1048213 (예시)';
+    rrnMsg.className = 'good'; rrnMsg.textContent = '열람 기록이 감사 로그에 남고, 3초 뒤 다시 가려집니다';
+    maskTimer = setTimeout(mask, 3000);
+  });
+  slideOf('rrn').addEventListener('leave', () => { clearTimeout(maskTimer); mask(); });
+
+  // 12장: 동시 70명 → API 서버, 응답 시간 막대 (시뮬레이션, 값은 실측 범위 0.41~0.48초)
+  const cv = byId('load'), ctx = cv.getContext('2d');
+  let raf, users, times, sent;
+  const SX = 820, SY = 100;
+  const spawn = (u) => Object.assign(u, { x: rnd(20, 200), y: rnd(20, 180), t: 0, speed: rnd(0.008, 0.016) });
+  const draw = () => {
+    ctx.clearRect(0, 0, 1320, 200);
+    ctx.font = '600 16px Pretendard Variable, sans-serif';
+    ctx.fillStyle = '#8b95a1'; ctx.fillText('동시 사용자 70명', 24, 24);
+    ctx.fillStyle = '#191f28'; ctx.beginPath(); ctx.roundRect(SX - 40, SY - 44, 80, 88, 16); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('API', SX, SY - 4); ctx.fillText('×4', SX, SY + 18); ctx.textAlign = 'left';
+    users.forEach((u) => {
+      u.t += u.speed;
+      if (u.t >= 1) { sent++; times.push(rnd(0.41, 0.48)); if (times.length > 36) times.shift(); spawn(u); }
+      const e = u.t * u.t;
+      ctx.fillStyle = `rgba(49,130,246,${0.35 + u.t * 0.65})`;
+      ctx.beginPath(); ctx.arc(u.x + (SX - 40 - u.x) * e, u.y + (SY - u.y) * e, 5, 0, 7); ctx.fill();
+    });
+    ctx.fillStyle = '#8b95a1'; ctx.fillText(`응답 시간 (시뮬레이션) · 요청 ${sent.toLocaleString('ko-KR')}건 · 오류 0건`, 900, 24);
+    times.forEach((v, i) => { const h = (v / 0.6) * 140; ctx.fillStyle = i === times.length - 1 ? '#3182f6' : '#90c2ff'; ctx.fillRect(900 + i * 11, 186 - h, 8, h); });
+    if (times.length) { ctx.fillStyle = '#191f28'; ctx.fillText(times.at(-1).toFixed(2) + '초', 1250, 24); }
+    if (!reduced) raf = requestAnimationFrame(draw);
+  };
+  slideOf('load').addEventListener('enter', (e) => {
+    if (!e.detail.entered) return;
+    users = Array.from({ length: 70 }, () => spawn({})); users.forEach((u) => (u.t = rnd(0, 1)));
+    times = reduced ? Array.from({ length: 36 }, () => rnd(0.41, 0.48)) : []; sent = 0; cancelAnimationFrame(raf); draw();
+  });
+  slideOf('load').addEventListener('leave', () => cancelAnimationFrame(raf));
+
+  // 웹 둘러보기: → 마다 장면 전환, 커서 이동·클릭, 확대 + 말풍선 (좌표는 1200x750 화면 기준)
+  const W = 1200, H = 750;
+  const scenes = [
+    { img: 0, path: '/login' },
+    { img: 1, path: '/', at: [0.587, 0.412], zoom: 1.9, say: '막힌 단계와 <b>이유</b>까지 — 실제 API 수치로 판정' },
+    { img: 1, path: '/', at: [0.39, 0.8], zoom: 1.8, say: '오늘의 브리핑 — 문장마다 <b>출처·수치·규칙</b>' },
+    { img: 2, path: '/payroll', at: [0.386, 0.389], zoom: 2, say: '<b>검산 일치</b> — 화면에서 다시 계산해 서버 금액과 비교' },
+    { img: 3, path: '/submissions', at: [0.4, 0.555], zoom: 1.6, say: '계좌가 바뀐 참여자는 <b>확인 전까지 지급 차단</b>' },
+    { img: 4, path: '/', at: [0.5, 0.62], zoom: 1, say: '5분 자리를 비우면 <b>화면을 자동으로 가림</b>' },
+  ];
+  const tView = byId('t-view'), tCur = byId('t-cursor'), tBub = byId('t-bubble'), tImgs = tView.querySelectorAll('.scene');
+  let tTimers = [];
+  const later = (ms, fn) => tTimers.push(setTimeout(fn, reduced ? 0 : ms));
+  const moveTo = (x, y) => (tCur.style.transform = `translate(${x}px, ${y}px)`);
+  const clickAt = (x, y) => {
+    const r = document.createElement('span'); r.className = 't-ripple'; r.style.left = x + 'px'; r.style.top = y + 'px';
+    byId('tour').append(r); setTimeout(() => r.remove(), 700);
+  };
+  const typeInto = (el, text, start) => [...text].forEach((ch, i) => later(start + i * 90, () => (el.textContent += ch)));
+  const scene = (n) => {
+    tTimers.forEach(clearTimeout); tTimers = [];
+    const sc = scenes[n];
+    tImgs.forEach((im, i) => im.classList.toggle('on', i === sc.img));
+    byId('t-path').textContent = sc.path;
+    tBub.classList.remove('on');
+    byId('t-id').textContent = ''; byId('t-pw').textContent = '';
+    if (n === 0) {
+      // 로그인 이미지(1800x800)를 cover로 그린 좌표: 아이디·비밀번호 칸, 로그인 버튼
+      tView.style.transform = 'none';
+      later(300, () => moveTo(812, 356)); later(950, () => clickAt(812, 356));
+      typeInto(byId('t-id'), 'ui_admin', 1100);
+      later(1900, () => moveTo(812, 427)); later(2550, () => clickAt(812, 427));
+      typeInto(byId('t-pw'), '●●●●●●●●', 2700);
+      later(3500, () => moveTo(812, 483)); later(4150, () => clickAt(812, 483));
+      return;
+    }
+    const [fx, fy] = sc.at, x = fx * W, y = fy * H;
+    const z = sc.zoom;
+    tView.style.transform = 'none'; // 먼저 축소하며 다음 장면으로
+    later(100, () => moveTo(x, y));
+    later(800, () => { clickAt(x, y); tView.style.transform = `translate(${x - x * z}px, ${y - y * z}px) scale(${z})`; });
+    later(1500, () => {
+      tBub.innerHTML = sc.say;
+      tBub.style.left = Math.min(x + 24, W - 470) + 'px';
+      tBub.style.top = (y > H - 160 ? y - 110 : y + 36) + 'px';
+      tBub.classList.add('on');
+    });
+  };
+  slideOf('tour').addEventListener('enter', (e) => scene(Math.min(e.detail.step, scenes.length - 1)));
+  slideOf('tour').addEventListener('leave', () => { tTimers.forEach(clearTimeout); tTimers = []; });
+
+  // 모바일 전자출결 둘러보기 (화면 333x720 기준, 좌표는 실제 캡처 비율)
+  const PW = 333, PH = 720;
+  const mScenes = [
+    { img: 0, taps: [[0.5, 0.633], [0.5, 0.815]], say: '부서 담당자 계정으로 로그인' },
+    { img: 1, taps: [[0.2, 0.508], [0.5, 0.875]], say: '출근·조퇴·연차·결근을 <b>버튼 한 번</b>에' },
+    { img: 2, taps: [[0.5, 0.965], [0.55, 0.6]], say: '월 출석부 자동 생성 — <b>칸을 눌러 수정</b>' },
+    { img: 3, taps: [[0.83, 0.965], [0.5, 0.56]], say: '참여자가 직접 <b>확인서 서명</b>' },
+    { img: 3, taps: [], say: '같은 <b>검증 규칙 11종</b>을 거쳐 본 시스템으로' },
+  ];
+  const mBub = byId('m-bubble'), mScreen = byId('mtour');
+  let mTimers = [];
+  const mLater = (ms, fn) => mTimers.push(setTimeout(fn, reduced ? 0 : ms));
+  const tap = (fx, fy) => {
+    const r = document.createElement('span'); r.className = 't-ripple'; r.style.left = fx * PW + 'px'; r.style.top = fy * PH + 'px';
+    mScreen.append(r); setTimeout(() => r.remove(), 700);
+  };
+  const mScene = (n) => {
+    mTimers.forEach(clearTimeout); mTimers = [];
+    const sc = mScenes[n];
+    byId('m-strip').style.transform = `translateX(${-sc.img * PW}px)`;
+    byId('m-steps').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === n); li.classList.toggle('done', i < n); });
+    byId('m-sync').classList.toggle('on', n === 4);
+    mBub.classList.remove('on');
+    sc.taps.forEach(([x, y], i) => mLater(500 + i * 1300, () => {
+      tap(x, y);
+      mBub.classList.remove('on');
+      mLater(180, () => { mBub.innerHTML = sc.say; mBub.style.top = y * PH - 30 + 'px'; mBub.classList.add('on'); });
+    }));
+    if (!sc.taps.length) mLater(300, () => { mBub.innerHTML = sc.say; mBub.style.top = '300px'; mBub.classList.add('on'); });
+  };
+  slideOf('mtour').addEventListener('enter', (e) => mScene(Math.min(e.detail.step, mScenes.length - 1)));
+  slideOf('mtour').addEventListener('leave', () => { mTimers.forEach(clearTimeout); mTimers = []; });
+
+  // 마지막 장: 꽃가루 1회
+  let confettiDone = false;
+  byId('end').addEventListener('enter', (e) => {
+    if (!e.detail.entered || confettiDone || reduced) return;
+    confettiDone = true;
+    const box = document.createElement('div'); box.className = 'confetti'; document.body.append(box);
+    const pal = ['#3182f6', '#90c2ff', '#e8f3ff', '#d1d6db', '#8b95a1'];
+    for (let i = 0; i < 120; i++) {
+      const c = document.createElement('i');
+      c.style.left = rnd(0, 100) + 'vw'; c.style.background = pal[i % pal.length];
+      box.append(c);
+      c.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${rnd(-120, 120)}px, 110vh) rotate(${rnd(-720, 720)}deg)` }],
+        { duration: rnd(2200, 3800), delay: rnd(0, 500), easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' });
+    }
+    setTimeout(() => box.remove(), 4600);
+  });
+  byId('end').addEventListener('leave', () => document.querySelectorAll('.confetti').forEach((b) => b.remove()));
+
+  // 오류 찾기 게임
+  const cells = document.querySelectorAll('#game td[data-rule]');
+  const clock = document.getElementById('g-clock'), msg = document.getElementById('g-msg');
+  let timer;
+  const reset = () => { clearInterval(timer); clock.textContent = '10.0'; msg.textContent = ''; cells.forEach((td) => td.classList.remove('err')); };
+  cells.forEach((td) => td.insertAdjacentHTML('beforeend', `<span class="tag">${td.dataset.rule}</span>`));
+  document.getElementById('g-start').onclick = () => {
+    reset();
+    const end = Date.now() + 10000;
+    timer = setInterval(() => {
+      const left = Math.max(0, (end - Date.now()) / 1000);
+      clock.textContent = left.toFixed(1);
+      if (!left) { clearInterval(timer); msg.textContent = '몇 개 찾으셨나요?'; }
+    }, 100);
+  };
+  document.getElementById('g-check').onclick = () => {
+    clearInterval(timer);
+    cells.forEach((td, i) => setTimeout(() => td.classList.add('err'), i * 180));
+    msg.textContent = '5개 모두 발견 — 같은 규칙 11종이 포털·엑셀·출석·OCR에 적용됩니다';
+  };
+  document.getElementById('game').addEventListener('enter', reset);
+  document.getElementById('game').addEventListener('leave', reset);
+
+  // 영상: 슬라이드에 들어오면 재생, 나가면 정지
+  const video = document.getElementById('intro');
+  new MutationObserver(() => {
+    !isPresenter && document.getElementById('video-slide').classList.contains('active') ? video.play().catch(() => {}) : video.pause();
+  }).observe(document.getElementById('video-slide'), { attributes: true, attributeFilter: ['class'] });
+
+  // 효과 계산기 (목표 기준, 월 20근무일·일 8시간 가정)
+  const $ = (id) => document.getElementById(id);
+  const calc = () => {
+    const now = +$('c-now').value, goal = Math.min(+$('c-goal').value, now), staff = +$('c-staff').value;
+    const days = (now - goal) * 12 * staff;
+    $('c-now-v').textContent = now + '일'; $('c-goal-v').textContent = goal + '일'; $('c-staff-v').textContent = staff + '명';
+    $('c-out').textContent = days.toLocaleString('ko-KR') + '일';
+    $('c-desc').textContent = `= ${(days * 8).toLocaleString('ko-KR')}시간 · 근무일로 약 ${(days / 20).toFixed(1)}개월`;
+  };
+  ['c-now', 'c-goal', 'c-staff'].forEach((id) => $(id).addEventListener('input', calc));
+  calc();
+  // app.js가 첫 장을 먼저 그렸으므로, 위젯 연결 후 현재 장에 다시 알림
+  if (!isPresenter) slides[cur].dispatchEvent(new CustomEvent('enter', { detail: { step, entered: true } }));
+</script>
+</body>
+</html>
