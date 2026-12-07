@@ -136,7 +136,7 @@ function presenter() {
     <div class="p-time"><b>${mmss(elapsed)}</b> / ${TOTAL_MIN}:00
       <span class="${diff > 0.5 ? 'late' : 'ok'}">${startedAt ? (diff > 0.5 ? `${mmss(diff)} 늦음` : '순조로움') : '→ 누르면 시작'}</span></div>
     <div class="p-now">${cur + 1}/${slides.length} · ${title(slides[cur])} <small>(${slides[cur].dataset.min || 0}분)</small></div>
-    <div class="p-step">단계 ${step}/${steps(cur).length}</div>
+    <div class="p-step">단계 ${step}/${steps(cur).length}${slides[cur].dataset.act ? `<div class="p-act">손으로 할 일 · ${slides[cur].dataset.act}</div>` : ''}</div>
     <div class="p-notes">${notesHtml(slides[cur].dataset.notes || '')}</div>
     <div class="p-next">다음 → ${title(slides[cur + 1])}</div>
     <div class="p-keys">→/Space 다음 · ← 이전 · R 타이머 초기화 · B 화면 끄기</div>`;
