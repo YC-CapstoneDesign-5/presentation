@@ -384,7 +384,8 @@
     <h1 class="fin"><span class="roll" aria-label="5일에서 1일로"><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></span><span class="fin-unit">일</span></h1>
     <p class="sub fin-sub">근거는 보여주고, 확정은 사람이 하는 정산</p>
     <div class="fin-foot" style="display:flex;gap:32px;margin-top:48px;align-items:center">
-      <figure class="qr-pair" id="qr-demo"><img class="qr" src="assets/qr-demo.svg" alt="데모 QR"><figcaption>데모 열기</figcaption></figure>
+      <figure class="qr-pair" id="qr-demo-web"><img class="qr" src="assets/qr-demo-web.svg" alt="웹 데모 QR"><figcaption>데모 열기 (웹용)</figcaption></figure>
+      <figure class="qr-pair" id="qr-demo"><img class="qr" src="assets/qr-demo.svg" alt="데모 QR"><figcaption>데모 열기 (핸드폰용)</figcaption></figure>
       <figure class="qr-pair"><img class="qr" src="assets/qr-deck.svg" alt="발표자료 QR"><figcaption>발표자료 다시 보기</figcaption></figure>
       <div style="text-align:left;font-size:40px;font-weight:700">감사합니다<br>Q&amp;A</div>
     </div>
@@ -805,7 +806,7 @@
     { sl: byId('s-calc'), ring: byId('c-staff').parentElement, zone: byId('s-calc').querySelector('.calc'), label: '좌우로 움직여 보세요', below: true, demo: (sl, run) => gDrag(sl, byId('c-staff'), [3], run) },
   ];
   // 데모 서버가 불안정한 날은 주소에 ?nodemo 를 붙여 데모 QR을 숨김
-  if (new URLSearchParams(location.search).has('nodemo')) byId('qr-demo').remove();
+  if (new URLSearchParams(location.search).has('nodemo')) ['qr-demo','qr-demo-web'].forEach(id => byId(id).remove());
   tries.forEach((t) => {
     let armed = false, touched = false, idle, running = false;
     const chip = document.createElement('div');
