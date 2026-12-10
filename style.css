@@ -454,9 +454,6 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 .roster { margin-top: 14px; font-size: 20px; color: var(--grey-500); display: flex; gap: 10px; align-items: center; }
 .roster b { font-weight: 600; color: var(--grey-700); background: var(--grey-50); border-radius: 999px; padding: 4px 14px; }
 /* 팀: 8번째 칸 요약 */
-#s-team .team-sum { background: var(--blue); color: #fff; }
-#s-team .team-sum b { font-size: 30px; }
-#s-team .team-sum p { color: #cfe3ff; }
 /* 3D가 안 뜨는 환경의 대체 그림 */
 #hero3d:empty { background: url("assets/icons/file_folder.png") center / 52% no-repeat; }
 #pipe:empty { display: grid; place-items: center; }
