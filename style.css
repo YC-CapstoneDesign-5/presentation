@@ -458,3 +458,10 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 #hero3d:empty { background: url("assets/icons/file_folder.png") center / 52% no-repeat; }
 #pipe:empty { display: grid; place-items: center; }
 #pipe:empty::after { content: "참여자 2,000명 → 제출 · 검증 · 인건비 · 4대보험 · 지급\A 애매한 건은 '확인 필요'로 사람에게"; white-space: pre; text-align: center; font-size: 40px; font-weight: 700; line-height: 1.7; color: var(--grey-900); }
+
+/* 웹 투어는 캡처 전체를 유지하고 설명을 화면 밖 아래에 둔다. */
+#tour-slide .browser { overflow: visible; }
+#tour { overflow: visible; }
+#tour .scene { object-fit: contain; }
+#tour .t-bubble { max-width: none; width: 1200px; box-sizing: border-box; border-radius: 0 0 12px 12px; font-size: 18px; padding: 8px 22px; text-align: center; box-shadow: none; }
+#tour-slide .browser { margin-top: -72px; }
