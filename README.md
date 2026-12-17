@@ -81,6 +81,6 @@ assets/      실제 배포 화면 캡처, 아이콘, QR
 
 ## 출처
 
-- 화면 캡처: [행정 구조대 · 전자출결 체험 사이트](https://jinju-haengjeong-demo.vercel.app) ([업무 웹](https://jinju-haengjeong-demo.vercel.app/work/) · [전자출결](https://jinju-haengjeong-demo.vercel.app/attendance/))
+- 화면 캡처: [행정 구조대 · 전자출결 체험 사이트](https://jinju-haengjeong-demo.vercel.app) ([업무 웹](https://jinju-haengjeong-demo.vercel.app/work/) · [전자출결](https://jinju-haengjeong-demo.vercel.app/attendance/)) · 2026-12-17, 예시 데이터
 - 3D 아이콘: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (MIT)
 - 3D: [Three.js](https://threejs.org) (MIT) · 글꼴: [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL, `assets/fonts`에 포함)
