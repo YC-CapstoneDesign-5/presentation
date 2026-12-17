@@ -317,7 +317,7 @@ body.is-presenter .deck, body.is-presenter .progress, body.is-presenter .hint { 
 #sp.ordered .sheet3d.bad::after { background: #ff8a95; }
 #sp.st-2 .sheet3d.bad::after { background: #90c2ff; }
 #sp .badge { display: none; }
-/* 2 검증: 스캔 라인 + 걸린 종이가 빠졌다가 확인 후 복귀 */
+/* 2 검증: 검사선 + 걸린 종이가 빠졌다가 확인 후 복귀 */
 #sp .scan { position: absolute; left: 6%; right: 6%; top: 18%; height: 4px; border-radius: 4px; background: var(--blue); box-shadow: 0 0 24px 6px rgba(49, 130, 246, .45); opacity: 0; z-index: 2; pointer-events: none; }
 #sp.now-2 .scan { animation: scan 1.2s var(--ease) .1s both; }
 @keyframes scan { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(400px); } }
