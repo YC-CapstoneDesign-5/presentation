@@ -210,9 +210,37 @@
   </div>
 </section>
 
+<!-- 10. 모바일 전자출결 둘러보기 -->
+<section class="slide" data-min="0.75" data-title="모바일 전자출결" id="mtour-slide"
+  data-notes="[전자출결 홈] 종이 출석부를 모바일 PWA로 바꾸는 방향입니다. 부서 담당자가 처음부터 전자적으로 출결을 기록합니다. 체험 사이트에서는 로그인 없이 홈부터 보겠습니다. / [→ 일별 출결] 오늘 출근한 참여자를 버튼 한 번으로 기록합니다. 출근·조퇴·연차·결근. / [→ 월 출석부] 한 달 출석부가 자동으로 만들어지고, 칸을 누르면 그날 출결을 고칠 수 있습니다. / [→ 서명] 월말엔 참여자가 휴대폰으로 출석 확인서에 서명합니다. 금액이 바뀌면 다시 서명을 받습니다. / [→ 반영] 이렇게 입력된 출결은 엑셀과 똑같은 검증 규칙 11종을 거쳐 본 시스템에 들어갑니다. 주소는 화면 아래에 있습니다.">
+  <div class="split" style="grid-template-columns:1fr 420px;gap:96px">
+    <div>
+      <p class="eyebrow">현장에서는 휴대폰으로</p>
+      <h2 style="font-size:56px">출결부터 서명까지,<br><span class="blue">손안에서</span></h2>
+      <ol class="m-steps" id="m-steps">
+        <li>전자출결 홈</li><li>일별 출결 한 번에 기록</li><li>월 출석부 자동 생성</li><li>참여자 확인서 서명</li><li>같은 검증 규칙으로 본 시스템 반영</li>
+      </ol>
+      <div class="m-sync" id="m-sync"><svg class="line-ico" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>행정 구조대 본 시스템</b><br><span>엑셀·포털과 같은 검증 규칙 11종</span></div></div>
+      <p class="cap" style="margin-top:28px">jinju-haengjeong-demo.vercel.app/attendance/ · PWA</p>
+    </div>
+    <div class="phone">
+      <div class="p-screen" id="mtour">
+        <div class="p-strip" id="m-strip">
+          <img src="assets/live/m-home.jpg" alt="전자출결 홈"><img src="assets/live/m-today.jpg" alt="일별 출결">
+          <img src="assets/live/m-month.jpg" alt="월 출석부"><img src="assets/live/m-sign.jpg" alt="확인서 서명">
+        </div>
+        <span class="m-finger" id="m-finger"></span>
+        <div class="p-island"></div>
+      </div>
+      <div class="t-bubble m-bubble" id="m-bubble"></div>
+    </div>
+  </div>
+  <div hidden><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i></div>
+</section>
+
 <!-- 6-2. 웹 둘러보기 (실제 화면 캡처로 시연) -->
 <section class="slide center" data-min="1.5" data-title="웹 둘러보기" id="tour-slide" style="padding:44px 140px"
-  data-notes="[업무 홈] 최신 체험 사이트의 가짜 데이터로 하루 업무를 따라가 보겠습니다. 인건비 담당자 화면이며 로그인은 필요 없습니다. / [→ 대시보드] 월 마감 5단계와 각 단계가 막힌 이유를 함께 보여 줍니다. 부서 제출부터 취합·검증, 계산과 지급까지 확인합니다. / [→ 엑셀 취합] 서식이 다른 실무 엑셀을 올리면 머리글을 찾아 읽고, 저장 전에 인원·합계와 오류를 미리 확인합니다. / [→ 검증 오류] 반드시 수정할 오류와 사유를 남겨 확인 후 진행할 항목을 구분합니다. 계약시간과 계좌 형식처럼 계산을 막는 오류는 먼저 바로잡습니다. / [→ 4대보험] 공단 고지서는 사업과 귀속월에 맞추고, 두 사업에 걸친 사람처럼 애매한 건만 사유와 함께 확인 필요로 남깁니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 검산 일치 배지가 보입니다. / [→ 제출 현황판] 부서가 포털로 제출한 자료의 진행 상황을 확인합니다. 계좌 변경 미확인 건은 지급이 차단됩니다.">
+  data-notes="[업무 홈] 이제 정산 쪽, 업무 웹을 체험 사이트의 가짜 데이터로 따라가 보겠습니다. 인건비 담당자 화면이며 로그인은 필요 없습니다. / [→ 대시보드] 월 마감 5단계와 각 단계가 막힌 이유를 함께 보여 줍니다. 부서 제출부터 취합·검증, 계산과 지급까지 확인합니다. / [→ 엑셀 취합] 서식이 다른 실무 엑셀을 올리면 머리글을 찾아 읽고, 저장 전에 인원·합계와 오류를 미리 확인합니다. / [→ 검증 오류] 반드시 수정할 오류와 사유를 남겨 확인 후 진행할 항목을 구분합니다. 계약시간과 계좌 형식처럼 계산을 막는 오류는 먼저 바로잡습니다. / [→ 4대보험] 공단 고지서는 사업과 귀속월에 맞추고, 두 사업에 걸친 사람처럼 애매한 건만 사유와 함께 확인 필요로 남깁니다. / [→ 인건비] 개인 급여를 열면 금액이 쌓이는 순서와 검산 일치 배지가 보입니다. / [→ 제출 현황판] 부서가 포털로 제출한 자료의 진행 상황을 확인합니다. 계좌 변경 미확인 건은 지급이 차단됩니다.">
   <div class="browser">
     <div class="b-bar"><i></i><i></i><i></i><div class="b-url"><svg class="line-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--grey-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>&nbsp;jinju-haengjeong-demo.vercel.app<span id="t-path">/work/</span></div></div>
     <div class="b-load" id="t-load"></div>
@@ -290,36 +318,8 @@
 
 <!-- 9-2. 와우: 2,000명 데이터 흐름 -->
 <section class="slide" data-min="0.5" data-title="2,000명의 흐름" id="s-pipe" style="padding:0"
-  data-notes="부하 테스트와 같은 규모, 참여자 2,000명이 다섯 관문을 지나는 모습입니다. 검증 관문에서 빨갛게 변한 점들이 보이시죠. 시스템이 그냥 고치지 않고 '확인 필요' 칸으로 보냅니다. 사람이 확인해야 다시 흐름으로 돌아갑니다.">
+  data-notes="부하 테스트와 같은 규모, 참여자 2,000명이 다섯 관문을 지나는 모습입니다. 검증 관문에서 빨갛게 변한 점들이 보이시죠. 시스템이 그냥 고치지 않고 '확인 필요' 칸으로 보냅니다. 사람이 확인해야 다시 흐름으로 돌아갑니다. 이제 이 데이터를 어떻게 지키는지 보겠습니다.">
   <div id="pipe" style="position:absolute;inset:0"></div>
-</section>
-
-<!-- 10. 모바일 전자출결 둘러보기 -->
-<section class="slide" data-min="0.75" data-title="모바일 전자출결" id="mtour-slide"
-  data-notes="[전자출결 홈] 종이 출석부를 모바일 PWA로 대체했습니다. 부서 담당자가 처음부터 전자적으로 출결을 기록합니다. 체험 사이트에서는 로그인 없이 홈부터 보겠습니다. / [→ 일별 출결] 오늘 출근한 참여자를 버튼 한 번으로 기록합니다. 출근·조퇴·연차·결근. / [→ 월 출석부] 한 달 출석부가 자동으로 만들어지고, 칸을 누르면 그날 출결을 고칠 수 있습니다. / [→ 서명] 월말엔 참여자가 휴대폰으로 출석 확인서에 서명합니다. 금액이 바뀌면 다시 서명을 받습니다. / [→ 반영] 이렇게 입력된 출결은 엑셀과 똑같은 검증 규칙 11종을 거쳐 본 시스템에 들어갑니다. 주소는 화면 아래에 있습니다.">
-  <div class="split" style="grid-template-columns:1fr 420px;gap:96px">
-    <div>
-      <p class="eyebrow">현장에서는 휴대폰으로</p>
-      <h2 style="font-size:56px">출결부터 서명까지,<br><span class="blue">손안에서</span></h2>
-      <ol class="m-steps" id="m-steps">
-        <li>전자출결 홈</li><li>일별 출결 한 번에 기록</li><li>월 출석부 자동 생성</li><li>참여자 확인서 서명</li><li>같은 검증 규칙으로 본 시스템 반영</li>
-      </ol>
-      <div class="m-sync" id="m-sync"><svg class="line-ico" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>행정 구조대 본 시스템</b><br><span>엑셀·포털과 같은 검증 규칙 11종</span></div></div>
-      <p class="cap" style="margin-top:28px">jinju-haengjeong-demo.vercel.app/attendance/ · PWA</p>
-    </div>
-    <div class="phone">
-      <div class="p-screen" id="mtour">
-        <div class="p-strip" id="m-strip">
-          <img src="assets/live/m-home.jpg" alt="전자출결 홈"><img src="assets/live/m-today.jpg" alt="일별 출결">
-          <img src="assets/live/m-month.jpg" alt="월 출석부"><img src="assets/live/m-sign.jpg" alt="확인서 서명">
-        </div>
-        <span class="m-finger" id="m-finger"></span>
-        <div class="p-island"></div>
-      </div>
-      <div class="t-bubble m-bubble" id="m-bubble"></div>
-    </div>
-  </div>
-  <div hidden><i class="step"></i><i class="step"></i><i class="step"></i><i class="step"></i></div>
 </section>
 
 <!-- 11. 보안 -->
